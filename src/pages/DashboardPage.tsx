@@ -349,8 +349,8 @@ export function DashboardPage() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#f5eedc] flex items-center justify-center">
-        <p className="text-sm text-[#5c4f3d]">Loading workspace...</p>
+      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center">
+        <p className="text-sm text-neutral-500">Loading workspace...</p>
       </div>
     );
   }
@@ -366,34 +366,37 @@ export function DashboardPage() {
   const showSidePreview = Boolean(activeRestaurant && PREVIEW_TABS.includes(tab));
 
   return (
-    <div className="min-h-screen bg-[#f5eedc] text-[#29251d] flex">
+    <div className="min-h-screen bg-[#F7F8F7] text-[#111315] flex">
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#1d1a15]/60 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Earth-Toned Walnut Umber Sidebar */}
+      {/* Clean White SaaS Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-[#1d1a15] text-[#eee2ca] border-r border-[#c3a47b]/15 flex flex-col justify-between transition-transform duration-200 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-white border-r border-neutral-200 flex flex-col justify-between transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="flex flex-col min-h-0 flex-1">
           {/* Brand Row */}
-          <div className="h-16 px-5 border-b border-[#c3a47b]/12 flex items-center justify-between shrink-0">
+          <div className="h-16 px-5 border-b border-neutral-200 flex items-center justify-between shrink-0">
             <Link
               to="/"
-              className="font-editorial italic text-xl font-semibold tracking-tight text-[#c3a47b]"
+              className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-[#111315]"
             >
-              VisionStack
+              <span className="w-7 h-7 rounded-lg bg-[#0F6E52] text-white text-xs font-bold flex items-center justify-center">
+                V
+              </span>
+              <span>VisionStack</span>
             </Link>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="lg:hidden p-1.5 text-[#c5b79e] hover:text-[#eee2ca]"
+              className="lg:hidden p-1.5 text-neutral-400 hover:text-[#111315]"
               aria-label="Close navigation"
             >
               <X className="w-4 h-4" />
@@ -401,8 +404,8 @@ export function DashboardPage() {
           </div>
 
           {/* Restaurant Switcher */}
-          <div className="p-4 border-b border-[#c3a47b]/12 shrink-0">
-            <label className="block text-[11px] font-medium text-[#c5b79e] mb-1.5">
+          <div className="p-4 border-b border-neutral-200 shrink-0">
+            <label className="block text-[11px] font-medium text-neutral-500 mb-1.5">
               Active restaurant
             </label>
             <div className="flex items-center gap-1.5">
@@ -410,7 +413,7 @@ export function DashboardPage() {
                 value={activeId}
                 onChange={(e) => setActiveId(e.target.value)}
                 disabled={restaurants.length === 0}
-                className="flex-1 min-w-0 px-2.5 py-2 text-xs font-medium rounded-xl border border-[#c3a47b]/20 bg-[#29251d] text-[#eee2ca] focus:outline-none focus:border-[#c3a47b] truncate"
+                className="flex-1 min-w-0 px-2.5 py-2 text-xs font-medium rounded-lg border border-neutral-200 bg-neutral-50 text-[#111315] focus:outline-none focus:border-[#0F6E52] truncate"
               >
                 {restaurants.length === 0 ? (
                   <option value="">No restaurant yet</option>
@@ -425,7 +428,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="p-2 rounded-xl border border-[#c3a47b]/20 bg-[#29251d] text-[#c3a47b] hover:text-[#eee2ca] hover:border-[#c3a47b]/45 shrink-0 cursor-pointer"
+                className="p-2 rounded-lg border border-neutral-200 bg-white text-neutral-700 hover:text-[#0F6E52] hover:border-[#0F6E52]/40 shrink-0 cursor-pointer"
                 title="Create new restaurant"
                 aria-label="Create new restaurant"
               >
@@ -457,8 +460,8 @@ export function DashboardPage() {
                   disabled={!activeRestaurant}
                   className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors text-left whitespace-nowrap disabled:opacity-40 cursor-pointer ${
                     active
-                      ? 'bg-[#eadfc7] text-[#29251d] font-semibold shadow-xs'
-                      : 'text-[#c5b79e] hover:bg-white/[0.06] hover:text-[#eee2ca]'
+                      ? 'bg-emerald-50 text-[#0F6E52] font-semibold'
+                      : 'text-neutral-600 hover:bg-neutral-50 hover:text-[#111315]'
                   }`}
                 >
                   <span className="flex items-center gap-3 min-w-0">
@@ -469,8 +472,8 @@ export function DashboardPage() {
                     <span
                       className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-semibold tabular-nums shrink-0 ${
                         active
-                          ? 'bg-[#a96346] text-[#faf4e8]'
-                          : 'bg-[#a96346]/25 text-[#e6aa8f]'
+                          ? 'bg-[#0F6E52] text-white'
+                          : 'bg-amber-100 text-amber-800'
                       }`}
                     >
                       {attentionCount}
@@ -481,12 +484,12 @@ export function DashboardPage() {
             })}
 
             {isAdmin && (
-              <div className="pt-3 mt-3 border-t border-[#c3a47b]/12">
+              <div className="pt-3 mt-3 border-t border-neutral-200">
                 <Link
                   to="/admin"
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#c5b79e] hover:bg-white/[0.06] hover:text-[#eee2ca] transition-colors"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-neutral-600 hover:bg-neutral-50 hover:text-[#111315] transition-colors"
                 >
-                  <Shield className="w-4 h-4 text-[#c3a47b] shrink-0" />
+                  <Shield className="w-4 h-4 text-[#0F6E52] shrink-0" />
                   <span>Super Admin</span>
                 </Link>
               </div>
@@ -495,18 +498,18 @@ export function DashboardPage() {
         </div>
 
         {/* Account Footer */}
-        <div className="p-4 border-t border-[#c3a47b]/12 shrink-0">
+        <div className="p-4 border-t border-neutral-200 shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#eee2ca] truncate">
+              <p className="text-xs font-semibold text-[#111315] truncate">
                 {profile?.displayName || firebaseUser.displayName || 'Owner'}
               </p>
-              <p className="text-[11px] text-[#c5b79e] truncate">{firebaseUser.email}</p>
+              <p className="text-[11px] text-neutral-500 truncate">{firebaseUser.email}</p>
             </div>
             <button
               type="button"
               onClick={() => void logout()}
-              className="p-2 rounded-lg text-[#c5b79e] hover:text-[#eee2ca] hover:bg-white/10 shrink-0 cursor-pointer"
+              className="p-2 rounded-lg text-neutral-400 hover:text-[#111315] hover:bg-neutral-100 shrink-0 cursor-pointer"
               title="Sign out"
               aria-label="Sign out"
             >
@@ -516,28 +519,28 @@ export function DashboardPage() {
         </div>
       </aside>
 
-      {/* Main Parchment Content Shell */}
+      {/* Main Content Shell */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Sticky Top Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-[#f5eedc]/90 backdrop-blur-md border-b border-[#3d3123]/12 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-md border-b border-neutral-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-lg text-[#29251d] hover:bg-[#3d3123]/8"
+              className="lg:hidden p-2 -ml-2 rounded-lg text-[#111315] hover:bg-neutral-100"
               aria-label="Open navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-sm text-[#6c5e4a] truncate">
-              <span className="hidden md:inline-flex px-2 py-0.5 rounded-md bg-[#29251d]/10 text-[#29251d] text-[11px] font-semibold uppercase tracking-wider shrink-0">
+            <div className="flex items-center gap-2 text-sm text-neutral-500 truncate">
+              <span className="hidden md:inline-flex px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[#0F6E52] text-[11px] font-semibold uppercase tracking-wider shrink-0">
                 Owner Console
               </span>
               <span className="hidden sm:inline truncate">
                 {activeRestaurant?.name || 'Workspace'}
               </span>
               {activeRestaurant && <span className="hidden sm:inline">/</span>}
-              <span className="font-semibold text-[#29251d] truncate">
+              <span className="font-semibold text-[#111315] truncate">
                 {NAV_ITEMS.find((n) => n.key === tab)?.label}
               </span>
             </div>
@@ -547,27 +550,27 @@ export function DashboardPage() {
             <div className="flex items-center gap-2 shrink-0">
               <Link
                 to="/waiter"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#a96346]/35 bg-[#a96346]/10 text-xs font-semibold text-[#8b4528] hover:bg-[#a96346]/20 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-xs font-semibold text-[#111315] hover:bg-neutral-50 whitespace-nowrap"
                 title="Switch to the simplified floor view built for waiters"
               >
-                <BellRing className="w-3.5 h-3.5" />
+                <BellRing className="w-3.5 h-3.5 text-[#0F6E52]" />
                 <span className="hidden sm:inline">Waiter View</span>
               </Link>
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#3d3123]/20 bg-[#faf4e8] text-xs font-medium text-[#29251d] hover:bg-[#eadfc7] whitespace-nowrap cursor-pointer"
+                className="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-xs font-medium text-[#111315] hover:bg-neutral-50 whitespace-nowrap cursor-pointer"
               >
                 <Smartphone className="w-3.5 h-3.5" />
                 <span>Preview</span>
               </button>
               <Link
                 to={`/r/${encodeURIComponent(activeRestaurant.slug)}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#29251d] text-[#eadfc7] text-xs font-semibold hover:bg-[#3a382b] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#111315] text-white text-xs font-semibold hover:bg-neutral-800 whitespace-nowrap"
               >
                 <span className="hidden sm:inline">/r/{activeRestaurant.slug}</span>
                 <span className="sm:hidden">Live</span>
-                <ExternalLink className="w-3 h-3 text-[#c3a47b]" />
+                <ExternalLink className="w-3 h-3" />
               </Link>
             </div>
           )}
@@ -577,33 +580,32 @@ export function DashboardPage() {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
           {loadingList ? (
             <div className="space-y-4 animate-pulse">
-              <div className="h-8 w-56 rounded-xl bg-[#eadfc7]" />
+              <div className="h-8 w-56 rounded-xl bg-neutral-200" />
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="h-28 rounded-2xl bg-[#eadfc7]" />
-                <div className="h-28 rounded-2xl bg-[#eadfc7]" />
-                <div className="h-28 rounded-2xl bg-[#eadfc7]" />
-                <div className="h-28 rounded-2xl bg-[#eadfc7]" />
+                <div className="h-28 rounded-xl bg-neutral-200" />
+                <div className="h-28 rounded-xl bg-neutral-200" />
+                <div className="h-28 rounded-xl bg-neutral-200" />
+                <div className="h-28 rounded-xl bg-neutral-200" />
               </div>
             </div>
           ) : !activeRestaurant ? (
-            /* Empty Onboarding State */
-            <div className="max-w-lg mx-auto mt-12 bg-[#faf4e8] border border-[#3d3123]/15 rounded-3xl p-8 text-center">
-              <div className="w-12 h-12 rounded-2xl bg-[#a96346]/15 text-[#a96346] flex items-center justify-center mx-auto mb-4">
+            <div className="max-w-lg mx-auto mt-12 bg-white border border-neutral-200 rounded-2xl p-8 text-center">
+              <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0F6E52] flex items-center justify-center mx-auto mb-4">
                 <Store className="w-6 h-6" />
               </div>
-              <h1 className="font-editorial italic text-3xl font-semibold text-[#29251d]">
+              <h1 className="text-2xl font-bold text-[#111315]">
                 Create your first restaurant hub
               </h1>
-              <p className="text-sm text-[#5c4f3d] mt-2 leading-relaxed">
+              <p className="text-sm text-neutral-500 mt-2 leading-relaxed">
                 Launch a mobile-first page connected to your NFC cards and QR stands. We can pre-fill
                 realistic menu dishes and default hospitality links so you can customize right away.
               </p>
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#29251d] text-[#eadfc7] text-sm font-semibold hover:bg-[#3a382b] cursor-pointer"
+                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F6E52] text-white text-sm font-semibold hover:bg-[#0B5640] cursor-pointer"
               >
-                <Plus className="w-4 h-4 text-[#c3a47b]" />
+                <Plus className="w-4 h-4" />
                 <span>Create restaurant page</span>
               </button>
             </div>
@@ -612,8 +614,8 @@ export function DashboardPage() {
               <div className="flex-1 min-w-0">
                 {loadingDetail ? (
                   <div className="space-y-4 animate-pulse">
-                    <div className="h-8 w-48 rounded-xl bg-[#eadfc7]" />
-                    <div className="h-64 rounded-2xl bg-[#eadfc7]" />
+                    <div className="h-8 w-48 rounded-xl bg-neutral-200" />
+                    <div className="h-64 rounded-xl bg-neutral-200" />
                   </div>
                 ) : (
                   <>
@@ -635,25 +637,25 @@ export function DashboardPage() {
                       const supportEmail = latest?.adminEmail || ADMIN_EMAIL;
 
                       return (
-                        <div className="mb-6 rounded-2xl bg-[#a96346]/12 border border-[#a96346]/35 p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="mb-6 rounded-xl bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                           <div className="flex items-start gap-3 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-[#a96346]/20 text-[#8b4528] flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
                               <AlertTriangle className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-[#5a2815]">
+                              <p className="text-sm font-semibold text-amber-950">
                                 Payment Reminder ·{' '}
                                 <span className="font-mono tabular-nums">
                                   ₹{(latest?.amountDue ?? subscription?.monthlyPrice ?? 1499).toLocaleString('en-IN')}
                                 </span>
                                 {(latest?.dueDate || subscription?.dueDate) && (
-                                  <span className="font-normal text-[#783c24]">
+                                  <span className="font-normal text-amber-800">
                                     {' '}
                                     (due {latest?.dueDate || subscription?.dueDate})
                                   </span>
                                 )}
                               </p>
-                              <p className="text-xs text-[#6e351f] mt-1 leading-relaxed">
+                              <p className="text-xs text-amber-800 mt-1 leading-relaxed">
                                 {latest?.message ||
                                   `Your VisionStack subscription for ${activeRestaurant.name} is past due. Please contact billing to keep your NFC & QR hub active.`}
                               </p>
@@ -666,7 +668,7 @@ export function DashboardPage() {
                               )}?subject=${encodeURIComponent(
                                 `Payment Follow-up: ${activeRestaurant.name}`
                               )}`}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#faf4e8] border border-[#a96346]/30 text-xs font-medium text-[#5a2815] hover:bg-[#eadfc7] whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-200 text-xs font-medium text-amber-900 hover:bg-amber-100/50 whitespace-nowrap"
                             >
                               <Mail className="w-3.5 h-3.5" />
                               <span>Contact Billing</span>
@@ -693,7 +695,7 @@ export function DashboardPage() {
                                     setAckingId(null);
                                   }
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#a96346] text-[#faf4e8] text-xs font-medium hover:bg-[#945a3e] disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-700 text-white text-xs font-medium hover:bg-amber-800 disabled:opacity-50 whitespace-nowrap cursor-pointer"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>
@@ -809,12 +811,12 @@ export function DashboardPage() {
               {/* Sticky Live Mobile Preview (Desktop xl+) */}
               {showSidePreview && (
                 <aside className="hidden xl:flex flex-col items-center w-[340px] shrink-0 sticky top-24">
-                  <p className="text-xs font-medium text-[#6c5e4a] mb-3">
+                  <p className="text-xs font-medium text-neutral-500 mb-3">
                     Live mobile preview · /r/{activeRestaurant.slug}
                   </p>
-                  <div className="w-[330px] h-[660px] rounded-[40px] border-[8px] border-[#1d1a15] bg-[#faf4e8] shadow-xl overflow-hidden flex flex-col">
-                    <div className="h-5 bg-[#1d1a15] flex items-center justify-center shrink-0">
-                      <div className="w-16 h-1.5 rounded-full bg-[#3a382b]" />
+                  <div className="w-[330px] h-[660px] rounded-[40px] border-[8px] border-[#111315] bg-white shadow-xl overflow-hidden flex flex-col">
+                    <div className="h-5 bg-[#111315] flex items-center justify-center shrink-0">
+                      <div className="w-16 h-1.5 rounded-full bg-neutral-700" />
                     </div>
                     <div className="flex-1 overflow-y-auto no-scrollbar">
                       <RestaurantHubView
@@ -837,19 +839,19 @@ export function DashboardPage() {
       {/* Mobile Preview Drawer Modal */}
       {previewOpen && activeRestaurant && (
         <div
-          className="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-[#1d1a15]/70 backdrop-blur-[2px] xl:hidden"
+          className="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px] xl:hidden"
           onClick={() => setPreviewOpen(false)}
         >
           <div
-            className="relative w-full max-w-[360px] h-[82vh] rounded-[34px] border-[6px] border-[#1d1a15] bg-[#faf4e8] overflow-hidden shadow-2xl flex flex-col"
+            className="relative w-full max-w-[360px] h-[82vh] rounded-[34px] border-[6px] border-[#111315] bg-white overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-2 bg-[#1d1a15] text-[#eee2ca] flex items-center justify-between text-xs shrink-0">
+            <div className="px-4 py-2 bg-[#111315] text-white flex items-center justify-between text-xs shrink-0">
               <span className="font-mono truncate">/r/{activeRestaurant.slug}</span>
               <button
                 type="button"
                 onClick={() => setPreviewOpen(false)}
-                className="p-1 text-[#c5b79e] hover:text-white"
+                className="p-1 text-neutral-400 hover:text-white"
                 aria-label="Close preview"
               >
                 <X className="w-4 h-4" />
@@ -871,16 +873,14 @@ export function DashboardPage() {
 
       {/* Create Restaurant Modal */}
       {createOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#1d1a15]/65 backdrop-blur-[2px]">
-          <div className="bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/20 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+          <div className="bg-white text-[#111315] border border-neutral-200 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-editorial italic text-2xl font-semibold text-[#29251d]">
-                Create restaurant hub
-              </h2>
+              <h2 className="text-lg font-bold text-[#111315]">Create restaurant hub</h2>
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
-                className="p-1 text-[#6c5e4a] hover:text-[#29251d]"
+                className="p-1 text-neutral-400 hover:text-[#111315]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -888,7 +888,7 @@ export function DashboardPage() {
 
             <form onSubmit={handleCreateRestaurant} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#29251d] mb-1.5">
+                <label className="block text-sm font-medium text-neutral-700 mb-1.5">
                   Restaurant name
                 </label>
                 <input
@@ -905,16 +905,16 @@ export function DashboardPage() {
                     }));
                   }}
                   placeholder="The Grand Cafe"
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-[#3d3123]/20 bg-white focus:outline-none focus:border-[#5f684f]"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-neutral-200 bg-white focus:outline-none focus:border-[#0F6E52]"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#29251d] mb-1.5">
+                <label className="block text-sm font-medium text-neutral-700 mb-1.5">
                   Unique public URL
                 </label>
-                <div className="flex items-center rounded-xl border border-[#3d3123]/20 bg-white focus-within:border-[#5f684f] overflow-hidden">
-                  <span className="px-2.5 py-2 bg-[#eadfc7]/55 border-r border-[#3d3123]/15 text-xs font-mono text-[#5c4f3d]">
+                <div className="flex items-center rounded-lg border border-neutral-200 bg-white focus-within:border-[#0F6E52] overflow-hidden">
+                  <span className="px-2.5 py-2 bg-neutral-50 border-r border-neutral-200 text-xs font-mono text-neutral-500">
                     /r/
                   </span>
                   <input
@@ -933,7 +933,7 @@ export function DashboardPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-[#29251d] mb-1.5">
+                  <label className="block text-sm font-medium text-neutral-700 mb-1.5">
                     Cuisine type
                   </label>
                   <input
@@ -942,11 +942,11 @@ export function DashboardPage() {
                     value={createForm.cuisineType}
                     onChange={(e) => setCreateForm((p) => ({ ...p, cuisineType: e.target.value }))}
                     placeholder="Bistro & Cafe"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#3d3123]/20 bg-white focus:outline-none focus:border-[#5f684f]"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-neutral-200 bg-white focus:outline-none focus:border-[#0F6E52]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#29251d] mb-1.5">
+                  <label className="block text-sm font-medium text-neutral-700 mb-1.5">
                     Phone (optional)
                   </label>
                   <input
@@ -955,13 +955,13 @@ export function DashboardPage() {
                     value={createForm.phone}
                     onChange={(e) => setCreateForm((p) => ({ ...p, phone: e.target.value }))}
                     placeholder="+91 98200 12345"
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-[#3d3123]/20 bg-white focus:outline-none focus:border-[#5f684f]"
+                    className="w-full px-3 py-2 text-sm rounded-lg border border-neutral-200 bg-white focus:outline-none focus:border-[#0F6E52]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#29251d] mb-1.5">
+                <label className="block text-sm font-medium text-neutral-700 mb-1.5">
                   Address (optional)
                 </label>
                 <input
@@ -970,16 +970,16 @@ export function DashboardPage() {
                   value={createForm.address}
                   onChange={(e) => setCreateForm((p) => ({ ...p, address: e.target.value }))}
                   placeholder="214 Bandra West, Mumbai"
-                  className="w-full px-3 py-2 text-sm rounded-xl border border-[#3d3123]/20 bg-white focus:outline-none focus:border-[#5f684f]"
+                  className="w-full px-3 py-2 text-sm rounded-lg border border-neutral-200 bg-white focus:outline-none focus:border-[#0F6E52]"
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 text-xs text-[#5c4f3d] pt-1">
+              <label className="flex items-start gap-2.5 text-xs text-neutral-600 pt-1">
                 <input
                   type="checkbox"
                   checked={createForm.seedDemoMenu}
                   onChange={(e) => setCreateForm((p) => ({ ...p, seedDemoMenu: e.target.checked }))}
-                  className="rounded border-[#3d3123]/30 mt-0.5 accent-[#5f684f]"
+                  className="rounded border-neutral-300 mt-0.5 accent-[#0F6E52]"
                 />
                 <span>
                   Pre-populate with sample menu categories, dish photos, default hospitality links,
@@ -987,20 +987,20 @@ export function DashboardPage() {
                 </span>
               </label>
 
-              {createError && <p className="text-xs text-[#a96346] font-medium">{createError}</p>}
+              {createError && <p className="text-xs text-red-600 font-medium">{createError}</p>}
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-[#3d3123]/12">
+              <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200">
                 <button
                   type="button"
                   onClick={() => setCreateOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-[#3d3123]/20 bg-[#eadfc7]/50 text-sm font-medium text-[#29251d]"
+                  className="px-4 py-2 rounded-lg border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="px-4 py-2 rounded-xl bg-[#29251d] text-[#eadfc7] text-sm font-semibold hover:bg-[#3a382b] disabled:opacity-60 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#0F6E52] text-white text-sm font-semibold hover:bg-[#0B5640] disabled:opacity-60 cursor-pointer"
                 >
                   {creating ? 'Creating...' : 'Create restaurant'}
                 </button>

@@ -51,22 +51,22 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm shadow-xl bg-[#faf4e8] transition-all ${
+            className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg bg-white transition-all ${
               t.variant === 'error'
-                ? 'border-[#a96346]/45 text-[#8d4930]'
+                ? 'border-red-200 text-red-700'
                 : t.variant === 'success'
-                ? 'border-[#5f684f]/40 text-[#29251d]'
-                : 'border-[#3d3123]/20 text-[#29251d]'
+                ? 'border-emerald-200 text-[#111315]'
+                : 'border-neutral-200 text-[#111315]'
             }`}
           >
-            {t.variant === 'success' && <CheckCircle2 className="w-4 h-4 text-[#5f684f] mt-0.5 shrink-0" />}
-            {t.variant === 'error' && <AlertCircle className="w-4 h-4 text-[#a96346] mt-0.5 shrink-0" />}
-            {t.variant === 'info' && <Info className="w-4 h-4 text-[#7c6a55] mt-0.5 shrink-0" />}
+            {t.variant === 'success' && <CheckCircle2 className="w-4 h-4 text-[#0F6E52] mt-0.5 shrink-0" />}
+            {t.variant === 'error' && <AlertCircle className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />}
+            {t.variant === 'info' && <Info className="w-4 h-4 text-neutral-500 mt-0.5 shrink-0" />}
             <p className="flex-1 leading-snug">{t.message}</p>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="text-[#7c6a55] hover:text-[#29251d] p-0.5 shrink-0 cursor-pointer"
+              className="text-neutral-400 hover:text-neutral-700 p-0.5 shrink-0 cursor-pointer"
               aria-label="Dismiss notification"
             >
               <X className="w-4 h-4" />

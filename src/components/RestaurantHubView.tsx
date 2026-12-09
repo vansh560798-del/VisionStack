@@ -1102,16 +1102,16 @@ export function RestaurantHubView({
         </div>
       )}
 
-      {/* Sticky Bottom Cart Bar (Menu view only, frosted umber-parchment dock) */}
+      {/* Sticky Bottom Cart Bar (Menu view only) */}
       {!compactPreview && activeView === 'menu' && cartCount > 0 && !checkoutOpen && (
         <div className="no-print fixed bottom-4 left-4 right-4 max-w-2xl mx-auto z-30">
-          <div className="rounded-3xl bg-[#29251d]/92 backdrop-blur-md text-[#eee2ca] border border-[#eee2ca]/12 px-4 py-2.5 shadow-[0_16px_32px_rgba(26,20,12,0.28)] flex items-center justify-between gap-3">
+          <div className="rounded-2xl bg-[#111315]/95 backdrop-blur-md text-white border border-white/10 px-4 py-2.5 shadow-xl flex items-center justify-between gap-3">
             <div className="min-w-0 pl-1">
-              <p className="text-xs text-[#c5b79e] truncate">
+              <p className="text-xs text-neutral-300 truncate">
                 {cartCount} {cartCount === 1 ? 'dish' : 'dishes'}
                 {tableNumber ? ` · Table #${tableNumber}` : ''}
               </p>
-              <p className="text-sm font-bold font-mono tabular-nums text-[#eadfc7]">
+              <p className="text-sm font-bold font-mono tabular-nums text-white">
                 {formatCurrency(cartTotal, currency)}
               </p>
             </div>
@@ -1119,7 +1119,7 @@ export function RestaurantHubView({
               type="button"
               onClick={() => setCheckoutOpen(true)}
               style={{ backgroundColor: theme.primaryColor }}
-              className="min-h-[44px] px-5 rounded-2xl text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-95 shrink-0 cursor-pointer"
+              className="min-h-[44px] px-5 rounded-xl text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-95 shrink-0 cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>Order &amp; Pay</span>

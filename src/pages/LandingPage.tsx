@@ -1,738 +1,496 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Bookmark, Check, Globe, X } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  BarChart3,
+  BellRing,
+  Check,
+  ChefHat,
+  ExternalLink,
+  LayoutGrid,
+  Menu,
+  Nfc,
+  QrCode,
+  Shield,
+  Smartphone,
+  Sparkles,
+  Store,
+  UtensilsCrossed,
+  Wallet,
+  X,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ASSETS, PLAN_CATALOG } from '../lib/demoData';
 
-type BookId = 'menu' | 'service' | 'payments';
-
-interface BookSpec {
-  id: BookId;
-  kicker: string;
-  coverTitle: string[];
-  subtitle: string;
-  footer: string;
-  coverColor: string;
-  coverPhoto: string;
-  coverAlt: string;
-  detailTitle: string;
-  year: string;
-  description: string;
-  steps: { title: string; body: string }[];
-  prompt: string;
-  review: string;
-}
-
-const BOOKS: BookSpec[] = [
-  {
-    id: 'menu',
-    kicker: 'Field Manual · I',
-    coverTitle: ['Digital', 'Menu'],
-    subtitle: 'Table Confirm & Dish Order',
-    footer: 'Tables · Cart · Kitchen',
-    coverColor: '#363126',
-    coverPhoto: ASSETS.heroNfcCard,
-    coverAlt: 'NFC restaurant card on marble café table',
-    detailTitle: 'Digital Menu & Table Order',
-    year: '2026',
-    description:
-      'Every NFC tap or QR scan opens your restaurant hub and immediately confirms the guest’s table number before displaying your menu, chef photography, dietary filters, and an instant cart.',
-    steps: [
-      {
-        title: 'Confirm table number on entry',
-        body: 'Guests select or confirm their dining table, patio booth, or counter before ordering so kitchen tickets never land at the wrong seat.',
-      },
-      {
-        title: 'Browse photography & dietary tags',
-        body: 'Switch seamlessly between Vegetarian, Vegan, Non-Veg, or search dishes with an AI Dish Assistant grounded in your live ₹ pricing.',
-      },
-      {
-        title: 'Build a shared table order',
-        body: 'Diners adjust quantities directly inside the browser with no app downloads, add kitchen notes, and review their itemized ₹ total.',
-      },
-      {
-        title: 'Route straight to your kitchen queue',
-        body: 'Submitted dishes stream live into your Owner Console with status stages from New Order to Preparing, Served, and Completed.',
-      },
-    ],
-    prompt:
-      'Table #4 · 2× Black Truffle Tagliatelle (₹1,180) + 1× Kyoto Matcha Tiramisu (₹420) → Total ₹1,600 · Kitchen Note: "Serve pasta mild"',
-    review:
-      'Verify every active menu category, dish price in ₹, and chef signature badge directly inside your live mobile preview before printing table stands.',
-  },
-  {
-    id: 'service',
-    kicker: 'Field Manual · II',
-    coverTitle: ['Table', 'Service'],
-    subtitle: 'One-Tap Waiter Call',
-    footer: 'Alerts · Staff · Timing',
-    coverColor: '#945a3e',
-    coverPhoto: ASSETS.grandCafeBanner,
-    coverAlt: 'Sunlit European restaurant dining room',
-    detailTitle: 'Waiter Call & Table Flow',
-    year: '2026',
-    description:
-      'Eliminate waving across a crowded room. Diners summon a server straight from their table number with a clear request—water, cutlery, ordering help, or the final check.',
-    steps: [
-      {
-        title: 'Trigger from hub or menu header',
-        body: 'A dedicated Call Waiter action stays reachable on both the restaurant hub and inside the active digital menu.',
-      },
-      {
-        title: 'Pre-filled table & quick reason',
-        body: 'The guest’s active table number fills automatically with one-tap choices like Water & Cutlery, Ready to Order, or Request Bill.',
-      },
-      {
-        title: 'Live dispatch on owner console',
-        body: 'Waiter alerts ring immediately in your Live Orders & Waiter tab with elapsed time and custom table notes.',
-      },
-      {
-        title: 'Acknowledge & resolve cleanly',
-        body: 'Floor staff mark requests Acknowledged while heading over and Resolve once the table is taken care of.',
-      },
-    ],
-    prompt:
-      'Waiter Call · Table #7 · "Water & Cutlery" · Note: "Two extra glasses and child chair" · Status: Staff on the way (1m ago)',
-    review:
-      'Generate dedicated per-table QR codes and NFC card IDs in Table Management so table numbers auto-detect as soon as guests sit down.',
-  },
-  {
-    id: 'payments',
-    kicker: 'Field Manual · III',
-    coverTitle: ['Direct', 'Pay'],
-    subtitle: 'UPI QR & Owner Console',
-    footer: 'Collect · Verify · Track',
-    coverColor: '#566044',
-    coverPhoto: ASSETS.dishTrufflePasta,
-    coverAlt: 'Fresh truffle pasta dish served on stoneware',
-    detailTitle: 'Direct Pay & Owner Console',
-    year: '2026',
-    description:
-      'Collect exact ₹ bill amounts directly inside the web app via UPI deep links or dynamically generated QR codes—complete with UTR tracking, payment verification, and subscription reminders.',
-    steps: [
-      {
-        title: 'Enter exact table bill or pay at checkout',
-        body: 'Guests can pay their ordered cart total in one tap or use Send Payment to enter any custom ₹ bill amount.',
-      },
-      {
-        title: 'Dynamic UPI QR & one-tap app launch',
-        body: 'VisionStack builds a verified UPI payment string pre-filled with your merchant name, exact ₹ amount, and table reference.',
-      },
-      {
-        title: 'Submit confirmation & optional UTR',
-        body: 'Guests tap Send Payment to log the receipt on your dashboard, where managers verify and settle orders in real time.',
-      },
-      {
-        title: 'Track tables, NFC scans & revenue',
-        body: 'Monitor per-table NFC/QR scan telemetry, verified ₹ receipts, and late billing alerts from one calm editorial workspace.',
-      },
-    ],
-    prompt:
-      'upi://pay?pa=grandcafe@upi&pn=The+Grand+Cafe&am=1600&cu=INR&tn=Table+4+Order → UTR: 429812349012 · Verified in Owner Console',
-    review:
-      'Double-check your verified UPI ID in the Payment QR tab and run a ₹1 test submission on /r/the-grand-cafe before placing table cards.',
-  },
-];
-
-const BLOSSOMS = [
-  { x: '4%', size: '28px', r: '18deg', dur: '10s', delay: '-4s' },
-  { x: '16%', size: '19px', r: '74deg', dur: '8.5s', delay: '-1s' },
-  { x: '31%', size: '24px', r: '-20deg', dur: '11s', delay: '-7s' },
-  { x: '44%', size: '17px', r: '48deg', dur: '9.5s', delay: '-5s' },
-  { x: '58%', size: '27px', r: '12deg', dur: '12s', delay: '-8s' },
-  { x: '69%', size: '20px', r: '92deg', dur: '9s', delay: '-3s' },
-  { x: '79%', size: '30px', r: '32deg', dur: '11.5s', delay: '-6s' },
-  { x: '89%', size: '22px', r: '-14deg', dur: '10.5s', delay: '-9s' },
-  { x: '96%', size: '16px', r: '56deg', dur: '8s', delay: '-2s' },
-];
-
 export function LandingPage() {
   const { firebaseUser, isAdmin } = useAuth();
-  const navigate = useNavigate();
-
-  const [selectedId, setSelectedId] = useState<BookId | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [pricingOpen, setPricingOpen] = useState(false);
-  const [hoveredId, setHoveredId] = useState<BookId | null>(null);
-  const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
-  const [toastMsg, setToastMsg] = useState('');
-  const [toastVisible, setToastVisible] = useState(false);
-
-  const stageRef = useRef<HTMLElement | null>(null);
-  const cardRefs = useRef<Record<BookId, HTMLButtonElement | null>>({
-    menu: null,
-    service: null,
-    payments: null,
-  });
-  const detailScrollRef = useRef<HTMLDivElement | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const toastTimerRef = useRef<number>(0);
-  const frameRef = useRef<number>(0);
-  const pointerRef = useRef({ nx: 0, ny: 0, cx: -10000, cy: -10000 });
-
-  const mode = selectedId ? 'detail' : 'gallery';
-  const activeBook = BOOKS.find((b) => b.id === selectedId) ?? BOOKS[1];
-
-  const showToast = useCallback((msg: string) => {
-    window.clearTimeout(toastTimerRef.current);
-    setToastMsg(msg);
-    setToastVisible(true);
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastVisible(false);
-    }, 2000);
-  }, []);
-
-  const closeDetail = useCallback(() => {
-    if (!selectedId) return;
-    const prevId = selectedId;
-    setSelectedId(null);
-    const prevCard = cardRefs.current[prevId];
-    if (prevCard) {
-      prevCard.style.setProperty('--detail-yaw', '-5deg');
-      prevCard.style.setProperty('--detail-pitch', '0deg');
-      window.setTimeout(() => prevCard.focus({ preventScroll: true }), 350);
-    }
-    if (window.innerWidth > 900 && stageRef.current) {
-      stageRef.current.scrollTop = 0;
-    }
-  }, [selectedId]);
-
-  const openBook = (bookId: BookId) => {
-    if (selectedId) return;
-    setSelectedId(bookId);
-    const card = cardRefs.current[bookId];
-    if (card) {
-      card.style.setProperty('--detail-yaw', '-5deg');
-      card.style.setProperty('--detail-pitch', '0deg');
-    }
-    if (detailScrollRef.current) {
-      detailScrollRef.current.scrollTop = 0;
-    }
-    window.setTimeout(() => {
-      closeBtnRef.current?.focus({ preventScroll: true });
-      if (window.innerWidth > 900 && stageRef.current) {
-        stageRef.current.scrollTop = 0;
-      }
-    }, 450);
-  };
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (pricingOpen) {
-          setPricingOpen(false);
-        } else if (menuOpen) {
-          setMenuOpen(false);
-        } else if (selectedId) {
-          closeDetail();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen, pricingOpen, selectedId, closeDetail]);
-
-  useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    const applyParallax = () => {
-      frameRef.current = 0;
-      const { nx, ny, cx, cy } = pointerRef.current;
-
-      if (selectedId) {
-        const card = cardRefs.current[selectedId];
-        if (!card) return;
-        const bounds = card.getBoundingClientRect();
-        const centerX = bounds.left + bounds.width / 2;
-        const centerY = bounds.top + bounds.height / 2;
-        const inView = cx >= 0 && cx <= window.innerWidth && cy >= 0 && cy <= window.innerHeight;
-        const hReach = cx < centerX ? Math.max(centerX, 1) : Math.max(window.innerWidth - centerX, 1);
-        const vReach = cy < centerY ? Math.max(centerY, 1) : Math.max(window.innerHeight - centerY, 1);
-        const vx = inView ? Math.max(-1, Math.min(1, (cx - centerX) / hReach)) : -5 / 16;
-        const vy = inView ? Math.max(-1, Math.min(1, (cy - centerY) / vReach)) : 0;
-        card.style.setProperty('--detail-yaw', `${vx * 15}deg`);
-        card.style.setProperty('--detail-pitch', `${vy * -9}deg`);
-        return;
-      }
-
-      if (stageRef.current) {
-        stageRef.current.style.setProperty('--mx', `${nx * 11}px`);
-        stageRef.current.style.setProperty('--my', `${ny * 8}px`);
-      }
-
-      BOOKS.forEach((book, idx) => {
-        const card = cardRefs.current[book.id];
-        if (!card) return;
-        const depth = idx === 1 ? 1 : 0.58;
-        card.style.setProperty('--local-x', `${nx * 15 * depth}px`);
-        card.style.setProperty('--local-y', `${ny * 9 * depth}px`);
-      });
-    };
-
-    const handleMove = (e: PointerEvent) => {
-      pointerRef.current = {
-        nx: e.clientX / window.innerWidth - 0.5,
-        ny: e.clientY / window.innerHeight - 0.5,
-        cx: e.clientX,
-        cy: e.clientY,
-      };
-      if (!frameRef.current) {
-        frameRef.current = window.requestAnimationFrame(applyParallax);
-      }
-    };
-
-    const handleLeave = () => {
-      pointerRef.current = { nx: 0, ny: 0, cx: -10000, cy: -10000 };
-      if (!frameRef.current) {
-        frameRef.current = window.requestAnimationFrame(applyParallax);
-      }
-    };
-
-    window.addEventListener('pointermove', handleMove, { passive: true });
-    window.addEventListener('pointerleave', handleLeave);
-    return () => {
-      window.removeEventListener('pointermove', handleMove);
-      window.removeEventListener('pointerleave', handleLeave);
-      if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
-    };
-  }, [selectedId]);
-
-  const toggleSaveBook = (id: BookId) => {
-    setSavedIds((prev) => {
-      const next = !prev[id];
-      showToast(next ? 'Volume saved to your reading list.' : 'Removed from your reading list.');
-      return { ...prev, [id]: next };
-    });
-  };
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <main
-      ref={stageRef}
-      className="fm-stage"
-      data-mode={mode}
-      data-menu={menuOpen ? 'open' : 'closed'}
-      aria-label="VisionStack interactive hospitality field library"
-    >
-      {/* Floating Editorial Topbar */}
-      <header className="fm-topbar">
-        <Link to="/" className="fm-brand" aria-label="VisionStack home">
-          VisionStack
-        </Link>
-        <div className="fm-nav-actions">
-          <button
-            type="button"
-            className="fm-icon-button"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-          >
-            <span className="fm-menu-glyph" aria-hidden="true" />
-          </button>
-          <Link
-            to={firebaseUser ? '/dashboard' : '/login'}
-            className="fm-ticket-button"
-          >
-            {firebaseUser ? 'Dashboard' : 'Get Started'}
+    <div className="min-h-screen bg-white text-[#111315] flex flex-col">
+      {/* Sticky Top Navbar */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+            <span className="w-8 h-8 rounded-lg bg-[#0F6E52] text-white flex items-center justify-center">
+              <Nfc className="w-4 h-4" />
+            </span>
+            <span className="text-lg font-bold tracking-tight text-[#111315]">VisionStack</span>
           </Link>
-        </div>
-      </header>
 
-      {/* Giant Italic Background Word */}
-      <h1 className="fm-hero-word" aria-hidden="true">
-        Tables
-      </h1>
-
-      {/* 3D Interactive Book Gallery */}
-      <section className="fm-gallery" aria-label="VisionStack hospitality field manuals">
-        {BOOKS.map((book) => {
-          const isSelected = selectedId === book.id;
-          return (
-            <button
-              key={book.id}
-              ref={(el) => {
-                cardRefs.current[book.id] = el;
-              }}
-              type="button"
-              data-book={book.id}
-              data-hovered={hoveredId === book.id ? 'true' : 'false'}
-              tabIndex={selectedId ? -1 : 0}
-              onClick={() => openBook(book.id)}
-              onPointerEnter={() => setHoveredId(book.id)}
-              onPointerLeave={() => setHoveredId((prev) => (prev === book.id ? null : prev))}
-              aria-label={`Open ${book.detailTitle} details`}
-              style={{ '--cover-color': book.coverColor } as React.CSSProperties}
-              className={`fm-book-card ${isSelected ? 'selected' : ''}`}
-            >
-              <span className="fm-book" aria-hidden="true">
-                <span className="fm-book-shadow" />
-                <span className="fm-book-back" />
-                <span className="fm-page-block" />
-                <span className="fm-page-fan">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="fm-front-cover">
-                  <img
-                    src={book.coverPhoto}
-                    alt={book.coverAlt}
-                    referrerPolicy="no-referrer"
-                    className="fm-cover-photo"
-                  />
-                  <span className="fm-cover-wash" />
-                  <span className="fm-cover-copy">
-                    <span className="fm-cover-kicker">{book.kicker}</span>
-                    <span className="fm-cover-title">
-                      {book.coverTitle.map((line, i) => (
-                        <span key={line}>
-                          {line}
-                          {i < book.coverTitle.length - 1 && <br />}
-                        </span>
-                      ))}
-                    </span>
-                    <span className="fm-cover-subtitle">{book.subtitle}</span>
-                    <span />
-                    <span className="fm-cover-footer">{book.footer}</span>
-                  </span>
-                </span>
-                <span className="fm-open-badge">Open</span>
-              </span>
-            </button>
-          );
-        })}
-      </section>
-
-      {/* Open Book Editorial Detail View */}
-      <section
-        className="fm-detail-panel"
-        aria-live="polite"
-        aria-hidden={!selectedId}
-        {...(!selectedId ? { inert: true } : {})}
-      >
-        <h2 className="fm-detail-title">{activeBook.detailTitle}</h2>
-        <div
-          ref={detailScrollRef}
-          className="fm-detail-scroll"
-          tabIndex={0}
-          aria-label="Field guide details"
-        >
-          <p className="fm-detail-description">{activeBook.description}</p>
-
-          <section className="fm-doc-section" aria-labelledby="fm-steps-label">
-            <p className="fm-doc-label" id="fm-steps-label">
-              How it works at the table
-            </p>
-            <ol className="fm-doc-steps">
-              {activeBook.steps.map((step) => (
-                <li key={step.title}>
-                  <span className="fm-doc-step-copy">
-                    <strong>{step.title}</strong>
-                    <span>{step.body}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className="fm-doc-section" aria-labelledby="fm-ticket-label">
-            <p className="fm-doc-label" id="fm-ticket-label">
-              Live payload example
-            </p>
-            <div className="fm-prompt-block">
-              <code>{activeBook.prompt}</code>
-            </div>
-          </section>
-
-          <section className="fm-doc-section" aria-labelledby="fm-review-label">
-            <p className="fm-doc-label" id="fm-review-label">
-              Before you launch
-            </p>
-            <p className="fm-doc-review">{activeBook.review}</p>
-          </section>
-        </div>
-
-        <div className="fm-bottom-dock">
-          <div className="fm-meta-row" aria-label="Field edition and publication year">
-            <div className="fm-stars" aria-label="Field edition">
-              <span>✦</span>
-              <span>✦</span>
-              <span>✦</span>
-              <span>✦</span>
-              <span className="dim">◇</span>
-            </div>
-            <span className="fm-meta-divider" aria-hidden="true" />
-            <span className="fm-review-source">Field Notes</span>
-            <span className="fm-year">{activeBook.year}</span>
-          </div>
-          <hr className="fm-detail-rule" />
-          <div className="fm-action-rail" aria-label="Hospitality hub actions">
-            <Link
-              to={activeBook.id === 'menu' ? '/r/the-grand-cafe?view=menu' : '/r/the-grand-cafe'}
-              className="fm-pill primary-paper"
-            >
-              <Globe className="w-4 h-4 shrink-0" />
-              <span>{activeBook.id === 'menu' ? 'Open Digital Menu' : 'Live Guest Demo'}</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setPricingOpen(true)}
-              className="fm-pill"
-            >
-              Plans (₹)
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate(firebaseUser ? '/dashboard' : '/login')}
-              className="fm-pill"
-            >
-              {firebaseUser ? 'Dashboard' : 'Launch Hub'}
-            </button>
-            <button
-              type="button"
-              onClick={() => toggleSaveBook(activeBook.id)}
-              aria-label="Bookmark volume"
-              aria-pressed={Boolean(savedIds[activeBook.id])}
-              className="fm-pill icon-only"
-            >
-              <Bookmark className="w-[18px] h-[18px]" fill={savedIds[activeBook.id] ? 'currentColor' : 'none'} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Top Center Close Button for Detail Mode */}
-      <button
-        ref={closeBtnRef}
-        type="button"
-        onClick={closeDetail}
-        tabIndex={selectedId ? 0 : -1}
-        aria-label="Close detail view"
-        className="fm-close-button"
-      >
-        ×
-      </button>
-
-      {/* Subtle Falling Blossoms in Detail Mode */}
-      <div className="fm-blossom-field" aria-hidden="true">
-        {BLOSSOMS.map((b, i) => (
-          <span
-            key={i}
-            className="fm-blossom"
-            style={
-              {
-                '--blossom-x': b.x,
-                '--blossom-size': b.size,
-                '--blossom-r': b.r,
-                '--blossom-duration': b.dur,
-                '--blossom-delay': b.delay,
-              } as React.CSSProperties
-            }
-          >
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        ))}
-      </div>
-
-      {/* Fullscreen Blurred Navigation Overlay */}
-      <nav
-        className="fm-menu-layer"
-        aria-label="Site navigation"
-        {...(!menuOpen ? { inert: true } : {})}
-      >
-        <ul className="fm-menu-list">
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                if (selectedId) closeDetail();
-              }}
-              className="fm-menu-link"
-            >
-              Volumes
-            </button>
-          </li>
-          <li>
-            <Link
-              to="/r/the-grand-cafe?view=menu"
-              onClick={() => setMenuOpen(false)}
-              className="fm-menu-link"
-            >
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-600">
+            <a href="#features" className="hover:text-[#111315] transition-colors">
+              Features
+            </a>
+            <a href="#workflow" className="hover:text-[#111315] transition-colors">
+              How it works
+            </a>
+            <Link to="/r/the-grand-cafe?view=menu" className="hover:text-[#111315] transition-colors">
               Digital Menu
             </Link>
-          </li>
-          <li>
-            <Link
-              to="/r/the-grand-cafe"
-              onClick={() => setMenuOpen(false)}
-              className="fm-menu-link"
-            >
+            <Link to="/r/the-grand-cafe" className="hover:text-[#111315] transition-colors">
               Live Demo
             </Link>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                setPricingOpen(true);
-              }}
-              className="fm-menu-link"
-            >
-              Plans (₹)
-            </button>
-          </li>
-          <li>
-            <Link
-              to={firebaseUser ? '/dashboard' : '/login'}
-              onClick={() => setMenuOpen(false)}
-              className="fm-menu-link"
-            >
-              {firebaseUser ? 'Owner Dashboard' : 'Owner Sign In'}
-            </Link>
-          </li>
-          <li>
-            <Link
-              to={firebaseUser ? '/waiter' : '/login?role=waiter'}
-              onClick={() => setMenuOpen(false)}
-              className="fm-menu-link"
-            >
-              Waiter Console
-            </Link>
-          </li>
-          {isAdmin && (
-            <li>
+            <a href="#pricing" className="hover:text-[#111315] transition-colors">
+              Pricing (₹)
+            </a>
+          </nav>
+
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            {isAdmin && (
               <Link
                 to="/admin"
-                onClick={() => setMenuOpen(false)}
-                className="fm-menu-link"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-neutral-600 hover:text-[#111315] hover:bg-neutral-100"
               >
-                Super Admin
+                <Shield className="w-3.5 h-3.5 text-[#0F6E52]" />
+                <span>Admin</span>
               </Link>
-            </li>
-          )}
-        </ul>
-      </nav>
+            )}
+            <Link
+              to={firebaseUser ? '/waiter' : '/login?role=waiter'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-neutral-200 bg-white text-xs font-semibold text-[#111315] hover:bg-neutral-50 transition-colors"
+            >
+              <BellRing className="w-3.5 h-3.5 text-[#0F6E52]" />
+              <span>Waiter Console</span>
+            </Link>
+            <Link
+              to={firebaseUser ? '/dashboard' : '/login'}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] transition-colors"
+            >
+              <span>{firebaseUser ? 'Owner Dashboard' : 'Owner Sign In'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-      {/* Quiet Editorial Plans & Pricing Modal (INR ₹) */}
-      {pricingOpen && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#1d1a15]/85 backdrop-blur-md overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Subscription plans in Indian Rupees"
-          onClick={() => setPricingOpen(false)}
-        >
-          <div
-            className="bg-[#eadfc7] text-[#29251d] border border-[#3d3123]/25 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl my-auto"
-            onClick={(e) => e.stopPropagation()}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="md:hidden p-2 rounded-lg text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
-            <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#3d3123]/15">
-              <div>
-                <p className="text-xs italic font-semibold uppercase tracking-[0.14em] text-[#a96346]">
-                  Venue Editions · INR (₹)
-                </p>
-                <h2 className="text-3xl sm:text-4xl italic font-semibold text-[#29251d] mt-1 tracking-tight">
-                  Simple monthly hospitality plans
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPricingOpen(false)}
-                className="w-10 h-10 rounded-full border border-[#3d3123]/20 bg-[#f7edd9] text-[#29251d] flex items-center justify-center hover:bg-white transition-colors cursor-pointer shrink-0"
-                aria-label="Close pricing"
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-neutral-200 bg-white px-4 py-4 space-y-3">
+            <div className="flex flex-col space-y-2 text-sm font-medium text-neutral-700">
+              <a
+                href="#features"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-[#111315]"
               >
-                <X className="w-4 h-4" />
-              </button>
+                Features
+              </a>
+              <Link
+                to="/r/the-grand-cafe?view=menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-[#111315]"
+              >
+                Digital Menu Demo
+              </Link>
+              <Link
+                to="/r/the-grand-cafe"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-[#111315]"
+              >
+                Live Restaurant Hub
+              </Link>
+              <a
+                href="#pricing"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1.5 hover:text-[#111315]"
+              >
+                Pricing (₹)
+              </a>
+            </div>
+            <div className="pt-2 border-t border-neutral-100 grid grid-cols-2 gap-2">
+              <Link
+                to={firebaseUser ? '/waiter' : '/login?role=waiter'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2.5 px-3 rounded-xl border border-neutral-200 text-center text-xs font-semibold text-[#111315]"
+              >
+                Waiter Console
+              </Link>
+              <Link
+                to={firebaseUser ? '/dashboard' : '/login'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2.5 px-3 rounded-xl bg-[#0F6E52] text-center text-xs font-semibold text-white"
+              >
+                {firebaseUser ? 'Owner Dashboard' : 'Owner Sign In'}
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Split Hero Section */}
+      <section className="bg-[#F7F8F7] border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#0F6E52] text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>NFC Table Cards &amp; QR Hospitality Platform</span>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 font-sans">
-              {(['starter', 'growth', 'enterprise'] as const).map((planKey) => {
-                const plan = PLAN_CATALOG[planKey];
-                const featured = planKey === 'growth';
-                return (
-                  <div
-                    key={planKey}
-                    className={`rounded-2xl p-5 flex flex-col justify-between border ${
-                      featured
-                        ? 'bg-[#29251d] text-[#eee2ca] border-[#29251d]'
-                        : 'bg-[#faf4e8] text-[#29251d] border-[#3d3123]/15'
-                    }`}
-                  >
-                    <div>
-                      <p
-                        className={`text-[11px] font-semibold uppercase tracking-wider ${
-                          featured ? 'text-[#c3a47b]' : 'text-[#a96346]'
-                        }`}
-                      >
-                        {plan.audience}
-                      </p>
-                      <h3 className="font-editorial italic text-2xl font-semibold mt-1">
-                        {plan.name}
-                      </h3>
-                      <div className="mt-4 flex items-baseline gap-1">
-                        <span className="text-3xl font-bold font-mono tabular-nums">
-                          ₹{plan.price.toLocaleString('en-IN')}
-                        </span>
-                        <span
-                          className={`text-xs ${
-                            featured ? 'text-[#c5b79e]' : 'text-[#6c5e4a]'
-                          }`}
-                        >
-                          / month
-                        </span>
-                      </div>
-                      <ul className="mt-5 space-y-2.5 text-xs">
-                        {plan.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2">
-                            <Check
-                              className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
-                                featured ? 'text-[#c3a47b]' : 'text-[#5f684f]'
-                              }`}
-                            />
-                            <span className={featured ? 'text-[#eadfc7]' : 'text-[#43392b]'}>
-                              {feat}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#111315] leading-[1.1]">
+              One tap at the table.
+              <span className="text-[#0F6E52]"> Menu, waiter call &amp; UPI pay.</span>
+            </h1>
 
-                    <Link
-                      to={firebaseUser ? '/dashboard' : '/login'}
-                      onClick={() => setPricingOpen(false)}
-                      className={`mt-6 py-2.5 px-4 rounded-xl text-xs font-semibold text-center transition-colors ${
-                        featured
-                          ? 'bg-[#eadfc7] text-[#29251d] hover:bg-[#f7edd9]'
-                          : 'bg-[#29251d] text-[#eee2ca] hover:bg-[#3a382b]'
-                      }`}
-                    >
-                      {firebaseUser ? 'Open Dashboard' : `Choose ${plan.name}`}
-                    </Link>
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl">
+              Turn every dining table into a fast digital hub. Guests confirm their table number on
+              entry, order dishes in-app, call a waiter with one tap, and send exact ₹ UPI payments
+              straight to your console.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to={firebaseUser ? '/dashboard' : '/login'}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F6E52] text-white text-sm font-semibold hover:bg-[#0B5640] transition-colors shadow-xs"
+              >
+                <span>{firebaseUser ? 'Go to Owner Dashboard' : 'Launch Restaurant Hub'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/r/the-grand-cafe?view=menu"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-neutral-200 text-[#111315] text-sm font-semibold hover:bg-neutral-50 transition-colors"
+              >
+                <UtensilsCrossed className="w-4 h-4 text-[#0F6E52]" />
+                <span>Open Digital Menu</span>
+              </Link>
+              <Link
+                to="/r/the-grand-cafe"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-sm font-semibold text-neutral-700 hover:text-[#111315] transition-colors"
+              >
+                <span>Live Hub Demo</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="pt-4 grid grid-cols-3 gap-4 border-t border-neutral-200/80 max-w-lg text-xs">
+              <div>
+                <p className="font-bold text-lg font-mono tabular-nums text-[#111315]">0 apps</p>
+                <p className="text-neutral-500">Runs in mobile browser</p>
+              </div>
+              <div>
+                <p className="font-bold text-lg font-mono tabular-nums text-[#111315]">₹ INR</p>
+                <p className="text-neutral-500">Direct UPI QR &amp; billing</p>
+              </div>
+              <div>
+                <p className="font-bold text-lg font-mono tabular-nums text-[#111315]">2 consoles</p>
+                <p className="text-neutral-500">Owner &amp; Waiter portals</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Visual Showcase Card */}
+          <div className="lg:col-span-6">
+            <div className="bg-white border border-neutral-200 rounded-3xl p-4 sm:p-5 shadow-xl">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+                <div className="sm:col-span-7 rounded-2xl overflow-hidden bg-neutral-100 relative min-h-[240px]">
+                  <img
+                    src={ASSETS.heroNfcCard}
+                    alt="NFC table stand on restaurant dining table"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex flex-col justify-end p-4 text-white">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300">
+                      Table #04 · Scanned via NFC
+                    </span>
+                    <p className="text-base font-bold mt-0.5">The Grand Cafe</p>
+                    <p className="text-xs text-white/80">Menu, Waiter Bell &amp; Instant UPI Pay</p>
                   </div>
-                );
-              })}
+                </div>
+
+                <div className="sm:col-span-5 flex flex-col justify-between gap-3 bg-[#F7F8F7] border border-neutral-200 rounded-2xl p-4">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
+                      <span>Live Table Flow</span>
+                      <span className="w-2 h-2 rounded-full bg-[#0F6E52]" />
+                    </div>
+                    <div className="rounded-xl bg-white border border-neutral-200 p-2.5 text-xs">
+                      <p className="font-semibold text-[#111315]">1. Table Confirmed</p>
+                      <p className="text-neutral-500 mt-0.5">Guest enters Table #4</p>
+                    </div>
+                    <div className="rounded-xl bg-white border border-neutral-200 p-2.5 text-xs">
+                      <p className="font-semibold text-[#111315]">2. Dish Order &amp; Bell</p>
+                      <p className="text-neutral-500 mt-0.5">2× Truffle Pasta · ₹1,360</p>
+                    </div>
+                    <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-xs">
+                      <p className="font-semibold text-[#0F6E52]">3. UPI Paid in App</p>
+                      <p className="text-[#0F6E52]/80 mt-0.5">Verified on Waiter Console</p>
+                    </div>
+                  </div>
+                  <Link
+                    to="/r/the-grand-cafe?view=menu"
+                    className="w-full py-2 px-3 rounded-xl bg-[#111315] text-white text-xs font-semibold text-center hover:bg-neutral-800 transition-colors"
+                  >
+                    Try Guest Menu Flow
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      )}
+      </section>
 
-      {/* Quiet Editorial Bottom Toast */}
-      <div
-        role="status"
-        aria-live="polite"
-        className={`fixed z-[80] bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full border border-white/15 bg-[#242019]/90 text-[#eadfc7] text-xs font-sans font-semibold shadow-xl backdrop-blur-md transition-all duration-300 pointer-events-none ${
-          toastVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-        }`}
-      >
-        {toastMsg}
-      </div>
-    </main>
+      {/* Features Grid */}
+      <section id="features" className="py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F6E52]">
+              Built for busy dining rooms
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-[#111315] mt-1.5">
+              Everything guests and staff need from one table card
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 mt-2">
+              Separate portals for Restaurant Owners and Waiters keep floor operations fast while
+              protecting menu edits, billing, and analytics.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                icon: UtensilsCrossed,
+                title: 'Table-Prompted Digital Menu',
+                desc: 'Opening the menu immediately prompts guests for their table number, then unlocks categories, dietary filters, cart ordering, and an AI Dish Assistant.',
+              },
+              {
+                icon: BellRing,
+                title: 'One-Tap Waiter Call',
+                desc: 'Guests summon a server for water, cutlery, ordering help, or the check without waving across the floor.',
+              },
+              {
+                icon: Wallet,
+                title: 'Direct ₹ UPI & App Payments',
+                desc: 'Generate dynamic UPI deep links and QR codes pre-filled with exact ₹ bill totals and UTR confirmation tracking.',
+              },
+              {
+                icon: ChefHat,
+                title: 'Dedicated Waiter Floor Console',
+                desc: 'Waiters sign in to /waiter for live sound chimes, urgent waiter bells, kitchen order status progression, table notes, and payment verification.',
+              },
+              {
+                icon: Store,
+                title: 'Full Owner & Admin Console',
+                desc: 'Manage restaurant branding, menu pricing, table QR tent cards, NFC stands, team waiter access, and live analytics from /dashboard.',
+              },
+              {
+                icon: BarChart3,
+                title: 'Per-Table QR & NFC Telemetry',
+                desc: 'Track scans and link taps per dining table, patio zone, or host stand with zero cookies or intrusive tracking.',
+              },
+            ].map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className="bg-[#F7F8F7] border border-neutral-200 rounded-2xl p-6 space-y-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-[#0F6E52] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#111315]">{feat.title}</h3>
+                  <p className="text-sm text-neutral-600 leading-relaxed">{feat.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Role Split Showcase: Owner vs Waiter */}
+      <section id="workflow" className="py-16 bg-[#F7F8F7] border-y border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 text-[#111315] text-xs font-semibold">
+                <LayoutGrid className="w-3.5 h-3.5 text-[#0F6E52]" />
+                <span>For Restaurant Owners</span>
+              </span>
+              <h3 className="text-2xl font-bold text-[#111315]">Owner Management Console</h3>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                Configure your venue profile, upload dish photos &amp; ₹ pricing, customize hub
+                appearance, print per-table QR codes, and invite floor waiters by Google email.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                to={firebaseUser ? '/dashboard' : '/login'}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#111315] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
+              >
+                <span>{firebaseUser ? 'Open Owner Console' : 'Owner Sign In'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/r/the-grand-cafe"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-neutral-200 text-xs font-semibold text-[#111315] hover:bg-neutral-50"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-[#0F6E52]" />
+                <span>Preview Guest Hub</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-[#0F6E52] text-xs font-semibold">
+                <BellRing className="w-3.5 h-3.5" />
+                <span>For Waiters &amp; Floor Staff</span>
+              </span>
+              <h3 className="text-2xl font-bold text-[#111315]">Waiter Floor Console</h3>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                A distraction-free live shift view built for tablets and phones: respond to guest
+                waiter bells, advance kitchen tickets to Served, update table status, and verify
+                incoming UPI receipts.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                to={firebaseUser ? '/waiter' : '/login?role=waiter'}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] transition-colors"
+              >
+                <span>{firebaseUser ? 'Open Waiter Console' : 'Waiter Floor Sign In'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/r/the-grand-cafe?view=menu"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-neutral-200 text-xs font-semibold text-[#111315] hover:bg-neutral-50"
+              >
+                <QrCode className="w-3.5 h-3.5 text-[#0F6E52]" />
+                <span>Test Menu Ordering</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section (INR ₹) */}
+      <section id="pricing" className="py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F6E52]">
+              Pricing · INR (₹)
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-[#111315] mt-1.5">
+              Simple monthly hospitality plans
+            </h2>
+            <p className="text-sm text-neutral-600 mt-2">
+              Start free with instant demo data and scale across tables, patio stands, and venues.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {(['starter', 'growth', 'enterprise'] as const).map((planKey) => {
+              const plan = PLAN_CATALOG[planKey];
+              const featured = planKey === 'growth';
+              return (
+                <div
+                  key={planKey}
+                  className={`rounded-2xl p-6 flex flex-col justify-between border ${
+                    featured
+                      ? 'bg-[#111315] text-white border-[#111315] shadow-lg'
+                      : 'bg-[#F7F8F7] text-[#111315] border-neutral-200'
+                  }`}
+                >
+                  <div>
+                    <p
+                      className={`text-xs font-semibold uppercase tracking-wider ${
+                        featured ? 'text-emerald-400' : 'text-[#0F6E52]'
+                      }`}
+                    >
+                      {plan.audience}
+                    </p>
+                    <h3 className="text-xl font-bold mt-1">{plan.name}</h3>
+                    <div className="mt-4 flex items-baseline gap-1">
+                      <span className="text-3xl font-bold font-mono tabular-nums">
+                        ₹{plan.price.toLocaleString('en-IN')}
+                      </span>
+                      <span className={`text-xs ${featured ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                        / month
+                      </span>
+                    </div>
+                    <ul className="mt-5 space-y-2.5 text-sm">
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <Check
+                            className={`w-4 h-4 mt-0.5 shrink-0 ${
+                              featured ? 'text-emerald-400' : 'text-[#0F6E52]'
+                            }`}
+                          />
+                          <span className={featured ? 'text-neutral-200' : 'text-neutral-700'}>
+                            {feat}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    to={firebaseUser ? '/dashboard' : '/login'}
+                    className={`mt-6 py-2.5 px-4 rounded-xl text-xs font-semibold text-center transition-colors ${
+                      featured
+                        ? 'bg-[#0F6E52] text-white hover:bg-[#0B5640]'
+                        : 'bg-[#111315] text-white hover:bg-neutral-800'
+                    }`}
+                  >
+                    {firebaseUser ? 'Open Dashboard' : `Choose ${plan.name}`}
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-auto border-t border-neutral-200 bg-[#F7F8F7] py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+          <div className="flex items-center gap-2 font-semibold text-[#111315]">
+            <Nfc className="w-4 h-4 text-[#0F6E52]" />
+            <span>VisionStack · NFC &amp; QR Restaurant Hub</span>
+          </div>
+          <div className="flex items-center gap-5">
+            <Link to="/r/the-grand-cafe" className="hover:text-[#111315]">
+              Live Demo
+            </Link>
+            <Link to="/r/the-grand-cafe?view=menu" className="hover:text-[#111315]">
+              Digital Menu
+            </Link>
+            <Link to="/login" className="hover:text-[#111315]">
+              Owner Sign In
+            </Link>
+            <Link to="/login?role=waiter" className="hover:text-[#111315]">
+              Waiter Sign In
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }

@@ -116,7 +116,7 @@ export function TablePromptModal({
       onClick={onClose}
     >
       <div
-        className="bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/18 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -125,7 +125,7 @@ export function TablePromptModal({
             <h3 id="table-prompt-title" className="text-lg font-semibold">
               What is your table number?
             </h3>
-            <p className="text-xs text-[#6e5d49] mt-0.5">
+            <p className="text-xs text-neutral-500 mt-0.5">
               {navigatingToMenu
                 ? `Enter your table at ${restaurantName} to order dishes or call a waiter.`
                 : `Update your current table at ${restaurantName}.`}
@@ -159,7 +159,7 @@ export function TablePromptModal({
                     className={`min-h-[44px] rounded-xl border text-sm font-semibold tabular-nums transition-colors cursor-pointer ${
                       selected
                         ? 'text-white'
-                        : 'border-[#3d3123]/18 bg-[#f5eedc] text-[#29251d] hover:bg-neutral-100'
+                        : 'border-neutral-200 bg-neutral-50 text-[#111315] hover:bg-neutral-100'
                     }`}
                   >
                     {num}
@@ -183,7 +183,7 @@ export function TablePromptModal({
                 setError('');
               }}
               placeholder="e.g. 14, Patio 2, Counter"
-              className="w-full min-h-[44px] px-3.5 text-sm rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+              className="w-full min-h-[44px] px-3.5 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
             />
             {error && <p className="text-xs text-red-600 mt-1.5">{error}</p>}
           </div>
@@ -200,7 +200,7 @@ export function TablePromptModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] px-4 rounded-xl border border-[#3d3123]/18 text-xs font-medium text-neutral-600 hover:bg-[#f5eedc] cursor-pointer"
+                className="min-h-[44px] px-4 rounded-xl border border-neutral-200 text-xs font-medium text-neutral-600 hover:bg-neutral-50 cursor-pointer"
               >
                 Browse only
               </button>
@@ -281,7 +281,7 @@ export function CallWaiterModal({
       onClick={onClose}
     >
       <div
-        className="bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/18 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -297,7 +297,7 @@ export function CallWaiterModal({
               <h3 id="call-waiter-title" className="text-lg font-semibold">
                 Call Waiter to Table
               </h3>
-              <p className="text-xs text-[#6e5d49]">
+              <p className="text-xs text-neutral-500">
                 Notify {restaurant.name} staff immediately
               </p>
             </div>
@@ -321,11 +321,11 @@ export function CallWaiterModal({
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div>
-              <h4 className="text-base font-semibold text-[#29251d]">
+              <h4 className="text-base font-semibold text-[#111315]">
                 Waiter notified for Table #{sentCall.tableNumber}
               </h4>
               <p className="text-xs text-neutral-600 mt-1">
-                Request: <span className="font-medium text-[#29251d]">{sentCall.reason}</span>
+                Request: <span className="font-medium text-[#111315]">{sentCall.reason}</span>
                 {sentCall.note ? ` · "${sentCall.note}"` : ''}
               </p>
             </div>
@@ -359,7 +359,7 @@ export function CallWaiterModal({
                       className={`min-w-[40px] min-h-[40px] rounded-xl border text-xs font-semibold tabular-nums shrink-0 cursor-pointer ${
                         active
                           ? 'text-white'
-                          : 'border-[#3d3123]/18 bg-[#f5eedc] text-[#29251d] hover:bg-neutral-100'
+                          : 'border-neutral-200 bg-neutral-50 text-[#111315] hover:bg-neutral-100'
                       }`}
                     >
                       {num}
@@ -377,7 +377,7 @@ export function CallWaiterModal({
                   setError('');
                 }}
                 placeholder="Enter table number (e.g. 4)"
-                className="w-full min-h-[44px] px-3.5 text-sm rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                className="w-full min-h-[44px] px-3.5 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
               />
             </div>
 
@@ -403,7 +403,7 @@ export function CallWaiterModal({
                       className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs font-medium text-left transition-colors cursor-pointer ${
                         active
                           ? ''
-                          : 'border-[#3d3123]/18 text-neutral-700 hover:bg-[#f5eedc]'
+                          : 'border-neutral-200 text-neutral-700 hover:bg-neutral-50'
                       }`}
                     >
                       {r}
@@ -424,7 +424,7 @@ export function CallWaiterModal({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g. Extra glasses, child chair, sauce..."
-                className="w-full min-h-[44px] px-3.5 text-sm rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                className="w-full min-h-[44px] px-3.5 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
               />
             </div>
 
@@ -592,7 +592,7 @@ export function DirectPayModal({
       onClick={onClose}
     >
       <div
-        className="bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/18 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -601,7 +601,7 @@ export function DirectPayModal({
             <h3 id="direct-pay-title" className="text-lg font-semibold">
               Pay {paymentMethod?.merchantName || restaurant.name}
             </h3>
-            <p className="text-xs text-[#6e5d49] mt-0.5">
+            <p className="text-xs text-neutral-500 mt-0.5">
               Send your table bill amount directly through the app
             </p>
           </div>
@@ -627,30 +627,30 @@ export function DirectPayModal({
               <h4 className="text-lg font-semibold tabular-nums">
                 {formatCurrency(receipt.amount, currency)} Sent
               </h4>
-              <p className="text-xs text-[#6e5d49] mt-0.5">
+              <p className="text-xs text-neutral-500 mt-0.5">
                 Recorded for Table #{receipt.tableNumber} · Awaiting staff verification
               </p>
             </div>
 
-            <div className="bg-[#f5eedc] border border-[#3d3123]/18 rounded-2xl p-4 space-y-2 text-xs">
+            <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#6e5d49]">Receipt ID</span>
-                <span className="font-mono text-[#29251d]">{receipt.id.slice(0, 12)}</span>
+                <span className="text-neutral-500">Receipt ID</span>
+                <span className="font-mono text-[#111315]">{receipt.id.slice(0, 12)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6e5d49]">Table</span>
-                <span className="font-medium text-[#29251d]">#{receipt.tableNumber}</span>
+                <span className="text-neutral-500">Table</span>
+                <span className="font-medium text-[#111315]">#{receipt.tableNumber}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6e5d49]">Amount</span>
-                <span className="font-mono font-semibold text-[#29251d] tabular-nums">
+                <span className="text-neutral-500">Amount</span>
+                <span className="font-mono font-semibold text-[#111315] tabular-nums">
                   {formatCurrency(receipt.amount, currency)}
                 </span>
               </div>
               {receipt.referenceId && (
                 <div className="flex justify-between">
-                  <span className="text-[#6e5d49]">Ref / UTR</span>
-                  <span className="font-mono text-[#29251d]">{receipt.referenceId}</span>
+                  <span className="text-neutral-500">Ref / UTR</span>
+                  <span className="font-mono text-[#111315]">{receipt.referenceId}</span>
                 </div>
               )}
             </div>
@@ -681,7 +681,7 @@ export function DirectPayModal({
                     setError('');
                   }}
                   placeholder="e.g. 4"
-                  className="w-full min-h-[44px] px-3 text-sm rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                  className="w-full min-h-[44px] px-3 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                 />
               </div>
               <div>
@@ -700,7 +700,7 @@ export function DirectPayModal({
                     setError('');
                   }}
                   placeholder="500"
-                  className="w-full min-h-[44px] px-3 text-sm font-mono tabular-nums rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                  className="w-full min-h-[44px] px-3 text-sm font-mono tabular-nums rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                 />
               </div>
             </div>
@@ -715,7 +715,7 @@ export function DirectPayModal({
                       setAmountInput(String(preset));
                       setError('');
                     }}
-                    className="flex-1 min-h-[38px] rounded-lg border border-[#3d3123]/18 bg-[#f5eedc] text-xs font-mono font-medium text-neutral-700 hover:bg-neutral-100 tabular-nums cursor-pointer"
+                    className="flex-1 min-h-[38px] rounded-lg border border-neutral-200 bg-neutral-50 text-xs font-mono font-medium text-neutral-700 hover:bg-neutral-100 tabular-nums cursor-pointer"
                   >
                     {currency}{preset}
                   </button>
@@ -744,7 +744,7 @@ export function DirectPayModal({
                           : undefined
                       }
                       className={`min-h-[54px] px-1.5 py-2 rounded-xl border flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                        active ? '' : 'border-[#3d3123]/18 text-neutral-600 hover:bg-[#f5eedc]'
+                        active ? '' : 'border-neutral-200 text-neutral-600 hover:bg-neutral-50'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -756,17 +756,17 @@ export function DirectPayModal({
             </div>
 
             {effectiveQr && (
-              <div className="bg-[#f5eedc] border border-[#3d3123]/18 rounded-2xl p-3.5 flex items-center gap-3.5">
+              <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-3.5 flex items-center gap-3.5">
                 <img
                   src={effectiveQr}
                   alt="UPI payment QR code"
                   referrerPolicy="no-referrer"
-                  className="w-24 h-24 object-contain rounded-lg bg-white p-1 border border-[#3d3123]/18 shrink-0"
+                  className="w-24 h-24 object-contain rounded-lg bg-white p-1 border border-neutral-200 shrink-0"
                 />
                 <div className="min-w-0 flex-1 space-y-2">
                   {paymentMethod?.upiId && (
                     <div>
-                      <p className="text-[11px] text-[#6e5d49]">UPI ID</p>
+                      <p className="text-[11px] text-neutral-500">UPI ID</p>
                       <p className="text-xs font-mono font-medium truncate">{paymentMethod.upiId}</p>
                     </div>
                   )}
@@ -784,16 +784,16 @@ export function DirectPayModal({
                       <button
                         type="button"
                         onClick={handleCopyUpi}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#3d3123]/18 text-[11px] font-medium text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-neutral-200 text-[11px] font-medium text-neutral-700 hover:bg-neutral-100 cursor-pointer"
                       >
-                        {copiedUpi ? <Check className="w-3 h-3 text-[#5f684f]" /> : <Copy className="w-3 h-3" />}
+                        {copiedUpi ? <Check className="w-3 h-3 text-[#0F6E52]" /> : <Copy className="w-3 h-3" />}
                         <span>{copiedUpi ? 'Copied' : 'Copy'}</span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => downloadDataUrl(effectiveQr, `${restaurant.slug}-upi-qr.png`)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#3d3123]/18 text-[11px] font-medium text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-neutral-200 text-[11px] font-medium text-neutral-700 hover:bg-neutral-100 cursor-pointer"
                     >
                       <Download className="w-3 h-3" />
                       <span>QR</span>
@@ -815,7 +815,7 @@ export function DirectPayModal({
                   value={referenceId}
                   onChange={(e) => setReferenceId(e.target.value)}
                   placeholder="e.g. 429812349012"
-                  className="w-full min-h-[40px] px-3 text-xs font-mono rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                  className="w-full min-h-[40px] px-3 text-xs font-mono rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                 />
               </div>
               <div>
@@ -829,13 +829,13 @@ export function DirectPayModal({
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Split bill / tip"
-                  className="w-full min-h-[40px] px-3 text-xs rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                  className="w-full min-h-[40px] px-3 text-xs rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                 />
               </div>
             </div>
 
             {paymentMethod?.instructions && (
-              <p className="text-[11px] text-[#6e5d49] leading-relaxed">
+              <p className="text-[11px] text-neutral-500 leading-relaxed">
                 {paymentMethod.instructions}
               </p>
             )}
@@ -1018,7 +1018,7 @@ export function OrderCheckoutSheet({
       onClick={onClose}
     >
       <div
-        className="bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/18 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -1034,7 +1034,7 @@ export function OrderCheckoutSheet({
               <h3 id="checkout-title" className="text-lg font-semibold">
                 {confirmedOrder ? 'Order Confirmed' : 'Your Table Order'}
               </h3>
-              <p className="text-xs text-[#6e5d49]">
+              <p className="text-xs text-neutral-500">
                 {confirmedOrder
                   ? `Sent to ${restaurant.name} kitchen`
                   : `Ordering directly from ${restaurant.name}`}
@@ -1063,17 +1063,17 @@ export function OrderCheckoutSheet({
               <h4 className="text-base font-semibold">
                 Order placed for Table #{confirmedOrder.tableNumber}
               </h4>
-              <p className="text-xs text-[#6e5d49] mt-1">
+              <p className="text-xs text-neutral-500 mt-1">
                 {confirmedOrder.paymentStatus === 'payment_sent'
                   ? `Payment of ${formatCurrency(confirmedOrder.totalAmount, currency)} submitted to the restaurant.`
                   : `Total ${formatCurrency(confirmedOrder.totalAmount, currency)} · Pay at table or via app anytime.`}
               </p>
             </div>
 
-            <div className="bg-[#f5eedc] border border-[#3d3123]/18 rounded-2xl p-4 space-y-2 text-xs">
+            <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 space-y-2 text-xs">
               {confirmedOrder.items.map((it) => (
                 <div key={it.itemId} className="flex justify-between gap-3">
-                  <span className="text-[#29251d]">
+                  <span className="text-[#111315]">
                     {it.quantity} × {it.name}
                   </span>
                   <span className="font-mono tabular-nums text-neutral-700">
@@ -1081,7 +1081,7 @@ export function OrderCheckoutSheet({
                   </span>
                 </div>
               ))}
-              <div className="pt-2 border-t border-[#3d3123]/18 flex justify-between font-semibold text-sm">
+              <div className="pt-2 border-t border-neutral-200 flex justify-between font-semibold text-sm">
                 <span>Total</span>
                 <span className="font-mono tabular-nums">
                   {formatCurrency(confirmedOrder.totalAmount, currency)}
@@ -1102,22 +1102,22 @@ export function OrderCheckoutSheet({
           <div className="py-10 text-center space-y-3">
             <Utensils className="w-8 h-8 text-neutral-300 mx-auto" />
             <p className="text-sm font-medium text-neutral-700">Your order is empty</p>
-            <p className="text-xs text-[#6e5d49]">Add dishes from the menu to place an order.</p>
+            <p className="text-xs text-neutral-500">Add dishes from the menu to place an order.</p>
           </div>
         ) : (
           <form onSubmit={handlePlaceOrder} className="space-y-4">
             {/* Items list */}
-            <div className="border border-[#3d3123]/18 rounded-2xl divide-y divide-neutral-100 max-h-56 overflow-y-auto">
+            <div className="border border-neutral-200 rounded-2xl divide-y divide-neutral-100 max-h-56 overflow-y-auto">
               {entries.map(({ item, quantity }) => (
                 <div key={item.id} className="p-3 flex items-center justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#29251d] truncate">{item.name}</p>
-                    <p className="text-xs text-[#6e5d49] font-mono tabular-nums">
+                    <p className="text-sm font-medium text-[#111315] truncate">{item.name}</p>
+                    <p className="text-xs text-neutral-500 font-mono tabular-nums">
                       {formatCurrency(item.price, currency)} each
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <div className="inline-flex items-center border border-[#3d3123]/18 rounded-xl bg-[#f5eedc]">
+                    <div className="inline-flex items-center border border-neutral-200 rounded-xl bg-neutral-50">
                       <button
                         type="button"
                         onClick={() => onUpdateQty(item.id, -1)}
@@ -1162,7 +1162,7 @@ export function OrderCheckoutSheet({
                     setError('');
                   }}
                   placeholder="e.g. 4"
-                  className="w-full min-h-[42px] px-3 text-sm rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                  className="w-full min-h-[42px] px-3 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                 />
               </div>
               <div>
@@ -1176,7 +1176,7 @@ export function OrderCheckoutSheet({
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder="e.g. Aarav"
-                  className="w-full min-h-[42px] px-3 text-sm rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                  className="w-full min-h-[42px] px-3 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                 />
               </div>
             </div>
@@ -1192,18 +1192,18 @@ export function OrderCheckoutSheet({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Make it mild, serve starters first"
-                className="w-full min-h-[42px] px-3 text-sm rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                className="w-full min-h-[42px] px-3 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
               />
             </div>
 
             {/* Payment choice */}
-            <div className="border border-[#3d3123]/18 rounded-2xl p-3.5 space-y-3">
+            <div className="border border-neutral-200 rounded-2xl p-3.5 space-y-3">
               <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-neutral-100">
                 <button
                   type="button"
                   onClick={() => setPayNow(true)}
                   className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                    payNow ? 'bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/18 shadow-xs' : 'text-neutral-600'
+                    payNow ? 'bg-white text-[#111315] border border-neutral-200 shadow-xs' : 'text-neutral-600'
                   }`}
                 >
                   Pay {formatCurrency(totalAmount, currency)} Now
@@ -1212,7 +1212,7 @@ export function OrderCheckoutSheet({
                   type="button"
                   onClick={() => setPayNow(false)}
                   className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                    !payNow ? 'bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/18 shadow-xs' : 'text-neutral-600'
+                    !payNow ? 'bg-white text-[#111315] border border-neutral-200 shadow-xs' : 'text-neutral-600'
                   }`}
                 >
                   Pay Later at Table
@@ -1240,7 +1240,7 @@ export function OrderCheckoutSheet({
                               : undefined
                           }
                           className={`min-h-[46px] px-1 py-1.5 rounded-xl border flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
-                            active ? '' : 'border-[#3d3123]/18 text-neutral-600 hover:bg-[#f5eedc]'
+                            active ? '' : 'border-neutral-200 text-neutral-600 hover:bg-neutral-50'
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -1251,12 +1251,12 @@ export function OrderCheckoutSheet({
                   </div>
 
                   {effectiveQr && (
-                    <div className="bg-[#f5eedc] border border-[#3d3123]/18 rounded-xl p-2.5 flex items-center gap-3">
+                    <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-2.5 flex items-center gap-3">
                       <img
                         src={effectiveQr}
                         alt="Order UPI QR"
                         referrerPolicy="no-referrer"
-                        className="w-16 h-16 rounded-lg bg-white p-1 border border-[#3d3123]/18 shrink-0"
+                        className="w-16 h-16 rounded-lg bg-white p-1 border border-neutral-200 shrink-0"
                       />
                       <div className="min-w-0 flex-1 space-y-1.5">
                         {paymentMethod?.upiId && (
@@ -1283,7 +1283,7 @@ export function OrderCheckoutSheet({
                     value={paymentRef}
                     onChange={(e) => setPaymentRef(e.target.value)}
                     placeholder="UTR / Transaction Ref (optional)"
-                    className="w-full min-h-[38px] px-3 text-xs font-mono rounded-xl border border-[#3d3123]/18 focus:outline-none focus:border-[#111315]"
+                    className="w-full min-h-[38px] px-3 text-xs font-mono rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                   />
                 </div>
               )}
@@ -1342,7 +1342,7 @@ export function GuestActivityModal({
       onClick={onClose}
     >
       <div
-        className="bg-[#faf4e8] text-[#29251d] border border-[#3d3123]/18 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[88vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[88vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -1358,7 +1358,7 @@ export function GuestActivityModal({
               <h3 id="guest-activity-title" className="text-base font-semibold">
                 Your Table Activity
               </h3>
-              <p className="text-xs text-[#6e5d49]">Orders, waiter calls & payments sent</p>
+              <p className="text-xs text-neutral-500">Orders, waiter calls & payments sent</p>
             </div>
           </div>
           <button
@@ -1374,16 +1374,16 @@ export function GuestActivityModal({
         <div className="space-y-4">
           {orders.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#6e5d49] uppercase tracking-wider">
+              <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
                 Orders ({orders.length})
               </p>
               {orders.map((order) => (
                 <div
                   key={order.id}
-                  className="border border-[#3d3123]/18 rounded-2xl p-3.5 space-y-2 text-xs"
+                  className="border border-neutral-200 rounded-2xl p-3.5 space-y-2 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#29251d]">
+                    <span className="font-semibold text-[#111315]">
                       Table #{order.tableNumber}
                     </span>
                     <span className="font-mono font-semibold tabular-nums">
@@ -1394,7 +1394,7 @@ export function GuestActivityModal({
                     {order.items.map((i) => `${i.quantity}× ${i.name}`).join(', ')}
                   </p>
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-[11px] text-[#6e5d49]">
+                    <span className="text-[11px] text-neutral-500">
                       {order.paymentStatus === 'payment_sent'
                         ? 'Payment sent'
                         : order.paymentStatus === 'paid'
@@ -1419,23 +1419,23 @@ export function GuestActivityModal({
 
           {payments.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#6e5d49] uppercase tracking-wider">
+              <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
                 Direct Payments ({payments.length})
               </p>
               {payments.map((p) => (
                 <div
                   key={p.id}
-                  className="border border-[#3d3123]/18 rounded-2xl p-3 flex items-center justify-between text-xs"
+                  className="border border-neutral-200 rounded-2xl p-3 flex items-center justify-between text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#29251d]">
+                    <p className="font-semibold text-[#111315]">
                       Table #{p.tableNumber} · {p.method.replace('_', ' ').toUpperCase()}
                     </p>
                     {p.referenceId && (
-                      <p className="text-[11px] font-mono text-[#6e5d49]">Ref: {p.referenceId}</p>
+                      <p className="text-[11px] font-mono text-neutral-500">Ref: {p.referenceId}</p>
                     )}
                   </div>
-                  <span className="font-mono font-semibold text-[#5f684f] tabular-nums">
+                  <span className="font-mono font-semibold text-[#0F6E52] tabular-nums">
                     {formatCurrency(p.amount, currency)}
                   </span>
                 </div>
@@ -1445,28 +1445,28 @@ export function GuestActivityModal({
 
           {calls.length > 0 && (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#6e5d49] uppercase tracking-wider">
+              <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
                 Waiter Calls ({calls.length})
               </p>
               {calls.map((c) => (
                 <div
                   key={c.id}
-                  className="border border-[#3d3123]/18 rounded-2xl p-3 flex items-center justify-between text-xs"
+                  className="border border-neutral-200 rounded-2xl p-3 flex items-center justify-between text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#29251d]">
+                    <p className="font-semibold text-[#111315]">
                       Table #{c.tableNumber} · {c.reason}
                     </p>
-                    {c.note && <p className="text-[#6e5d49]">{c.note}</p>}
+                    {c.note && <p className="text-neutral-500">{c.note}</p>}
                   </div>
-                  <span className="text-[11px] text-[#6e5d49]">Sent</span>
+                  <span className="text-[11px] text-neutral-500">Sent</span>
                 </div>
               ))}
             </div>
           )}
 
           {orders.length === 0 && payments.length === 0 && calls.length === 0 && (
-            <p className="text-xs text-[#6e5d49] text-center py-6">
+            <p className="text-xs text-neutral-500 text-center py-6">
               No orders, waiter calls, or payments sent in this session yet.
             </p>
           )}

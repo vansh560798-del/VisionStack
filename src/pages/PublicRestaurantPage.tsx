@@ -69,15 +69,15 @@ export function PublicRestaurantPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5eedc] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center p-6">
         <div className="w-full max-w-md space-y-4 animate-pulse">
-          <div className="h-52 rounded-2xl bg-[#e3d7be]" />
-          <div className="h-7 w-48 rounded-lg bg-[#e3d7be]" />
-          <div className="h-4 w-72 rounded bg-[#e3d7be]" />
+          <div className="h-52 rounded-2xl bg-neutral-200" />
+          <div className="h-7 w-48 rounded-lg bg-neutral-200" />
+          <div className="h-4 w-72 rounded bg-neutral-200" />
           <div className="space-y-3 pt-4">
-            <div className="h-16 rounded-2xl bg-[#e3d7be]" />
-            <div className="h-16 rounded-2xl bg-[#e3d7be]" />
-            <div className="h-16 rounded-2xl bg-[#e3d7be]" />
+            <div className="h-16 rounded-2xl bg-neutral-200" />
+            <div className="h-16 rounded-2xl bg-neutral-200" />
+            <div className="h-16 rounded-2xl bg-neutral-200" />
           </div>
         </div>
       </div>
@@ -86,25 +86,25 @@ export function PublicRestaurantPage() {
 
   if (!bundle) {
     return (
-      <div className="min-h-screen bg-[#f5eedc] flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-[#faf4e8] border border-[#3d3123]/18 rounded-3xl p-8 text-center shadow-lg">
-          <div className="w-12 h-12 rounded-2xl bg-[#eadfc7] text-[#5a4a39] flex items-center justify-center mx-auto mb-4">
+      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white border border-neutral-200 rounded-2xl p-8 text-center shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-neutral-100 text-neutral-600 flex items-center justify-center mx-auto mb-4">
             <UtensilsCrossed className="w-5 h-5" />
           </div>
-          <h1 className="text-xl font-semibold text-[#29251d]">Restaurant page not found</h1>
-          <p className="text-sm text-[#6e5d49] mt-2 mb-6 leading-relaxed">
+          <h1 className="text-xl font-semibold text-[#111315]">Restaurant page not found</h1>
+          <p className="text-sm text-neutral-600 mt-2 mb-6 leading-relaxed">
             No active digital hub matches <span className="font-mono text-xs">/r/{slug}</span>.
           </p>
           <div className="flex items-center justify-center gap-3">
             <Link
               to="/r/the-grand-cafe"
-              className="px-4 py-2 rounded-xl bg-[#5f684f] text-[#faf4e8] text-sm font-medium hover:bg-[#4e5640] transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#0F6E52] text-white text-sm font-medium hover:bg-[#0B5640] transition-colors"
             >
               View demo page
             </Link>
             <Link
               to="/"
-              className="px-4 py-2 rounded-xl border border-[#3d3123]/20 text-sm font-medium text-[#5a4a39] hover:bg-[#eadfc7] transition-colors"
+              className="px-4 py-2 rounded-xl border border-neutral-200 text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
             >
               Back home
             </Link>
@@ -116,15 +116,15 @@ export function PublicRestaurantPage() {
 
   if (!bundle.restaurant.isActive) {
     return (
-      <div className="min-h-screen bg-[#f5eedc] flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-[#faf4e8] border border-[#3d3123]/18 rounded-3xl p-8 text-center shadow-lg">
-          <h1 className="text-xl font-semibold text-[#29251d]">{bundle.restaurant.name}</h1>
-          <p className="text-sm text-[#6e5d49] mt-2 mb-6 leading-relaxed">
+      <div className="min-h-screen bg-[#F7F8F7] flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white border border-neutral-200 rounded-2xl p-8 text-center shadow-sm">
+          <h1 className="text-xl font-semibold text-[#111315]">{bundle.restaurant.name}</h1>
+          <p className="text-sm text-neutral-600 mt-2 mb-6 leading-relaxed">
             This restaurant hub is currently paused by its owner or administrator. Please check back soon.
           </p>
           <Link
             to="/"
-            className="inline-flex px-4 py-2 rounded-xl border border-[#3d3123]/20 text-sm font-medium text-[#5a4a39] hover:bg-[#eadfc7]"
+            className="inline-flex px-4 py-2 rounded-xl border border-neutral-200 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
           >
             Return to VisionStack
           </Link>
@@ -141,15 +141,15 @@ export function PublicRestaurantPage() {
   return (
     <>
       {canReturnToDashboard && (
-        <div className="no-print sticky top-0 z-40 bg-[#1d1a15] text-[#eee2ca] px-4 py-2 flex items-center justify-between text-xs border-b border-[#c3a47b]/20">
+        <div className="no-print sticky top-0 z-40 bg-[#111315] text-white px-4 py-2 flex items-center justify-between text-xs border-b border-neutral-800">
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1.5 font-medium text-[#eee2ca] hover:text-[#c3a47b] transition-colors"
+            className="inline-flex items-center gap-1.5 font-medium text-white hover:text-emerald-300 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Dashboard</span>
           </Link>
-          <span className="font-mono text-[#c3a47b]/80 truncate max-w-[200px] sm:max-w-none">
+          <span className="font-mono text-neutral-400 truncate max-w-[200px] sm:max-w-none">
             /r/{bundle.restaurant.slug}
           </span>
         </div>
