@@ -1,0 +1,379 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated restaurant owner or platform administrator account.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Privileged platform administrator marker keyed by Firebase UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "RestaurantSlug": {
+      "title": "RestaurantSlug",
+      "description": "Public lookup mapping a unique restaurant URL slug to its restaurant document ID.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "restaurantId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "restaurantId", "ownerId", "isActive", "updatedAt"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Core restaurant digital hub profile and appearance configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "maxLength": 254 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "cuisineType": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "openingHours": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 254 },
+        "logoUrl": { "type": "string", "maxLength": 120000 },
+        "bannerUrl": { "type": "string", "maxLength": 120000 },
+        "pdfMenuUrl": { "type": "string", "maxLength": 2000 },
+        "pdfMenuName": { "type": "string", "maxLength": 160 },
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "websiteUrl": { "type": "string", "maxLength": 500 },
+        "googleMapsUrl": { "type": "string", "maxLength": 1000 },
+        "currencySymbol": { "type": "string", "maxLength": 8 },
+        "isActive": { "type": "boolean" },
+        "theme": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "slug", "name", "isActive", "theme", "createdAt", "updatedAt"]
+    },
+    "RestaurantMember": {
+      "title": "RestaurantMember",
+      "description": "Team member record associated with a restaurant account.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "manager", "staff"] },
+        "assignmentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "RestaurantLink": {
+      "title": "RestaurantLink",
+      "description": "Interactive action link card displayed on a public restaurant NFC hub page.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["menu", "google_reviews", "pay_online", "whatsapp", "instagram", "call", "directions", "reservation", "website", "custom"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "url": { "type": "string", "maxLength": 1500 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "customIconUrl": { "type": "string", "maxLength": 60000 },
+        "cardStyle": { "type": "string", "enum": ["default", "featured", "outline", "minimal"] },
+        "prefillMessage": { "type": "string", "maxLength": 300 },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "url", "icon", "cardStyle", "enabled", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "Category grouping for digital restaurant menu items.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Individual dish or beverage displayed in the digital restaurant menu.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "dietary": { "type": "string", "enum": ["veg", "non-veg", "vegan"] },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "name", "price", "dietary", "available", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "UPI payment QR configuration for a restaurant.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["upi"] },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "merchantName": { "type": "string", "maxLength": 120 },
+        "qrImageUrl": { "type": "string", "maxLength": 120000 },
+        "instructions": { "type": "string", "maxLength": 400 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "isActive", "updatedAt"]
+    },
+    "NfcCard": {
+      "title": "NfcCard",
+      "description": "Physical NFC card or printed QR stand identifier linked to a restaurant page.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "locationTag": { "type": "string", "maxLength": 80 },
+        "sourceType": { "type": "string", "enum": ["nfc", "qr"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "label", "sourceType", "isActive", "createdAt", "updatedAt"]
+    },
+    "PageView": {
+      "title": "PageView",
+      "description": "Privacy-safe analytics record for a public restaurant page view.",
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "enum": ["nfc", "qr", "direct"] },
+        "cardCode": { "type": "string", "maxLength": 40 },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "visitorId": { "type": "string", "maxLength": 64 },
+        "deviceType": { "type": "string", "enum": ["mobile", "tablet", "desktop"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["source", "dateKey", "visitorId", "deviceType", "createdAt"]
+    },
+    "LinkClick": {
+      "title": "LinkClick",
+      "description": "Privacy-safe analytics record for a click on a restaurant link card.",
+      "type": "object",
+      "properties": {
+        "linkId": { "type": "string", "maxLength": 128 },
+        "linkType": { "type": "string", "maxLength": 40 },
+        "linkTitle": { "type": "string", "maxLength": 80 },
+        "source": { "type": "string", "enum": ["nfc", "qr", "direct"] },
+        "cardCode": { "type": "string", "maxLength": 40 },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["linkId", "linkType", "linkTitle", "source", "dateKey", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Restaurant SaaS subscription plan and card quota.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "plan": { "type": "string", "enum": ["starter", "growth", "enterprise"] },
+        "status": { "type": "string", "enum": ["trial", "active", "past_due", "canceled"] },
+        "nfcCardLimit": { "type": "number" },
+        "monthlyPrice": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantId", "ownerId", "plan", "status", "nfcCardLimit", "monthlyPrice", "updatedAt"]
+    },
+    "PlatformActivity": {
+      "title": "PlatformActivity",
+      "description": "Platform-wide audit activity log visible to super administrators.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetName": { "type": "string", "maxLength": 140 },
+        "restaurantId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetName", "createdAt"]
+    },
+    "WaiterCall": {
+      "title": "WaiterCall",
+      "description": "Guest request calling a waiter or server to a specific dining table.",
+      "type": "object",
+      "properties": {
+        "tableNumber": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "acknowledged", "resolved"] },
+        "visitorId": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tableNumber", "reason", "status", "visitorId", "createdAt", "updatedAt"]
+    },
+    "TableOrder": {
+      "title": "TableOrder",
+      "description": "In-app food and beverage order placed by a diner at a specific table.",
+      "type": "object",
+      "properties": {
+        "tableNumber": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "guestName": { "type": "string", "maxLength": 80 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "preparing", "served", "completed", "canceled"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "payment_sent", "paid"] },
+        "paymentMethod": { "type": "string", "enum": ["none", "upi", "app_direct", "cash"] },
+        "paymentRef": { "type": "string", "maxLength": 100 },
+        "visitorId": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tableNumber", "items", "totalAmount", "status", "paymentStatus", "paymentMethod", "visitorId", "createdAt", "updatedAt"]
+    },
+    "DirectPayment": {
+      "title": "DirectPayment",
+      "description": "Direct payment amount submitted by a diner inside the app to the restaurant.",
+      "type": "object",
+      "properties": {
+        "tableNumber": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["upi_app", "upi_qr", "card", "wallet"] },
+        "referenceId": { "type": "string", "maxLength": 100 },
+        "note": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["submitted", "verified", "rejected"] },
+        "visitorId": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tableNumber", "amount", "method", "status", "visitorId", "createdAt", "updatedAt"]
+    },
+    "StaffAssignment": {
+      "title": "StaffAssignment",
+      "description": "Waiter and floor staff invitation and venue assignment keyed by restaurant and email.",
+      "type": "object",
+      "properties": {
+        "restaurantId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "restaurantName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "restaurantSlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "staffName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "staffUid": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["staff"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantId", "restaurantName", "restaurantSlug", "ownerId", "staffEmail", "staffName", "role", "isActive", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profile keyed by Firebase Auth UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Super admin role allowlist markers."
+    },
+    "/slugs/{slug}": {
+      "schema": { "$ref": "#/entities/RestaurantSlug" },
+      "description": "Unique public slug index resolving to restaurantId."
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Restaurant" },
+      "description": "Multi-tenant restaurant digital hub profiles."
+    },
+    "/restaurants/{restaurantId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/RestaurantMember" },
+      "description": "Restaurant team members."
+    },
+    "/restaurants/{restaurantId}/links/{linkId}": {
+      "schema": { "$ref": "#/entities/RestaurantLink" },
+      "description": "Interactive link cards for a restaurant hub."
+    },
+    "/restaurants/{restaurantId}/menuCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Digital menu categories."
+    },
+    "/restaurants/{restaurantId}/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Digital menu items."
+    },
+    "/restaurants/{restaurantId}/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "UPI payment QR configurations."
+    },
+    "/restaurants/{restaurantId}/nfcCards/{cardId}": {
+      "schema": { "$ref": "#/entities/NfcCard" },
+      "description": "Registered NFC cards and QR table stands."
+    },
+    "/restaurants/{restaurantId}/pageViews/{viewId}": {
+      "schema": { "$ref": "#/entities/PageView" },
+      "description": "Privacy-safe page view analytics events."
+    },
+    "/restaurants/{restaurantId}/linkClicks/{clickId}": {
+      "schema": { "$ref": "#/entities/LinkClick" },
+      "description": "Privacy-safe link click analytics events."
+    },
+    "/restaurants/{restaurantId}/waiterCalls/{callId}": {
+      "schema": { "$ref": "#/entities/WaiterCall" },
+      "description": "Live waiter assistance calls from dining tables."
+    },
+    "/restaurants/{restaurantId}/tableOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/TableOrder" },
+      "description": "In-app food & beverage orders linked to dining tables."
+    },
+    "/restaurants/{restaurantId}/directPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/DirectPayment" },
+      "description": "Direct payment confirmations submitted by diners inside the app."
+    },
+    "/subscriptions/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "SaaS subscription plan per restaurant."
+    },
+    "/platformActivity/{activityId}": {
+      "schema": { "$ref": "#/entities/PlatformActivity" },
+      "description": "Platform activity log for super admins."
+    },
+    "/staffAssignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/StaffAssignment" },
+      "description": "Waiter & floor staff venue assignments."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TableTap — NFC Restaurant Digital Hub",
+  "description": "Create customizable, mobile-first digital landing pages for restaurants, cafes, and hotels connected to dynamic NFC cards and QR codes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
