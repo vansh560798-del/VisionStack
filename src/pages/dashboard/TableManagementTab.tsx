@@ -637,32 +637,32 @@ export function TableManagementTab({
       </div>
 
       {/* Live Service Status KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
         <div className="bg-white border border-neutral-200 rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-neutral-500">
-            <span>Active Tables</span>
-            <LayoutGrid className="w-4 h-4 text-[#0F6E52]" />
+          <div className="flex items-center justify-between gap-2 text-xs text-neutral-500">
+            <span className="truncate">Active Tables</span>
+            <LayoutGrid className="w-4 h-4 text-[#0F6E52] shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#111315]">
+          <p className="mt-2 text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#111315]">
             {serviceSummary.activeCount}
             <span className="text-sm font-normal text-neutral-400">
               /{serviceSummary.totalCount}
             </span>
           </p>
-          <p className="text-[11px] text-neutral-500 mt-1">
+          <p className="text-[11px] text-neutral-500 mt-1 truncate">
             {serviceSummary.totalSeats} total seats · {serviceSummary.available} available
           </p>
         </div>
 
         <div className="bg-white border border-neutral-200 rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-neutral-500">
-            <span>Seated / Occupied</span>
-            <Users className="w-4 h-4 text-blue-600" />
+          <div className="flex items-center justify-between gap-2 text-xs text-neutral-500">
+            <span className="truncate">Seated / Occupied</span>
+            <Users className="w-4 h-4 text-blue-600 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#111315]">
+          <p className="mt-2 text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#111315]">
             {serviceSummary.occupied}
           </p>
-          <p className="text-[11px] text-neutral-500 mt-1">
+          <p className="text-[11px] text-neutral-500 mt-1 truncate">
             {serviceSummary.activeCount > 0
               ? `${Math.round((serviceSummary.occupied / serviceSummary.activeCount) * 100)}% floor occupancy`
               : 'No active tables'}
@@ -674,22 +674,22 @@ export function TableManagementTab({
             serviceSummary.needsService > 0 ? 'border-amber-300 bg-amber-50/40' : 'border-neutral-200'
           }`}
         >
-          <div className="flex items-center justify-between text-xs text-neutral-500">
-            <span>Needs Service</span>
+          <div className="flex items-center justify-between gap-2 text-xs text-neutral-500">
+            <span className="truncate">Needs Service</span>
             <AlertCircle
-              className={`w-4 h-4 ${
+              className={`w-4 h-4 shrink-0 ${
                 serviceSummary.needsService > 0 ? 'text-amber-600' : 'text-neutral-400'
               }`}
             />
           </div>
           <p
-            className={`mt-2 text-2xl font-bold font-mono tabular-nums ${
+            className={`mt-2 text-xl sm:text-2xl font-bold font-mono tabular-nums ${
               serviceSummary.needsService > 0 ? 'text-amber-800' : 'text-[#111315]'
             }`}
           >
             {serviceSummary.needsService}
           </p>
-          <p className="text-[11px] text-neutral-500 mt-1">
+          <p className="text-[11px] text-neutral-500 mt-1 truncate">
             {serviceSummary.needsService > 0
               ? 'Check flagged tables below'
               : 'All tables served'}
@@ -697,14 +697,14 @@ export function TableManagementTab({
         </div>
 
         <div className="bg-white border border-neutral-200 rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-neutral-500">
-            <span>Live Guest Scans</span>
-            <QrCode className="w-4 h-4 text-[#0F6E52]" />
+          <div className="flex items-center justify-between gap-2 text-xs text-neutral-500">
+            <span className="truncate">Live Guest Scans</span>
+            <QrCode className="w-4 h-4 text-[#0F6E52] shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#111315]">
+          <p className="mt-2 text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#111315]">
             {serviceSummary.todayScans}
           </p>
-          <p className="text-[11px] text-neutral-500 mt-1">
+          <p className="text-[11px] text-neutral-500 mt-1 truncate">
             {serviceSummary.liveGuestTables} table{serviceSummary.liveGuestTables === 1 ? '' : 's'}{' '}
             scanned in last 30m
           </p>

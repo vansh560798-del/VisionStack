@@ -166,7 +166,7 @@ export function DishAssistantDrawer({
   const primaryColor = restaurant.theme.primaryColor || '#0F6E52';
 
   const starterPrompts = useMemo(() => {
-    const budget = currency === '₹' ? '₹500' : `${currency}20`;
+    const budget = currency === '₹' ? '₹250' : `${currency}10`;
     return [
       'What are your chef’s signature dishes?',
       'Suggest vegetarian options',
@@ -336,7 +336,7 @@ export function DishAssistantDrawer({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-white text-[#111315] w-full sm:w-[420px] h-[84vh] sm:h-[640px] max-h-[92vh] rounded-t-3xl sm:rounded-2xl border border-neutral-200 shadow-2xl flex flex-col overflow-hidden"
+            className="bg-white text-[#111315] w-full sm:w-[420px] h-[88dvh] sm:h-[640px] max-h-[94dvh] rounded-t-3xl sm:rounded-2xl border border-neutral-200 shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Mobile grab bar */}
@@ -612,7 +612,7 @@ export function DishAssistantDrawer({
             {/* Input Composer */}
             <form
               onSubmit={handleSubmit}
-              className="p-3.5 pt-2.5 bg-white border-t border-neutral-200 flex items-center gap-2 shrink-0"
+              className="p-3.5 pt-2.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-white border-t border-neutral-200 flex items-center gap-2 shrink-0"
             >
               <input
                 ref={inputRef}

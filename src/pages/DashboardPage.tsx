@@ -46,6 +46,7 @@ import {
   subscribeWaiterCalls,
 } from '../lib/firestoreService';
 import { ADMIN_EMAIL } from '../lib/firebase';
+import { PLAN_CATALOG } from '../lib/demoData';
 import { slugify } from '../lib/validation';
 import type {
   DiningTable,
@@ -458,13 +459,13 @@ export function DashboardPage() {
                     setSidebarOpen(false);
                   }}
                   disabled={!activeRestaurant}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors text-left whitespace-nowrap disabled:opacity-40 cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors text-left whitespace-nowrap disabled:opacity-40 cursor-pointer ${
                     active
                       ? 'bg-emerald-50 text-[#0F6E52] font-semibold'
                       : 'text-neutral-600 hover:bg-neutral-50 hover:text-[#111315]'
                   }`}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
+                  <span className="flex items-center gap-2.5 min-w-0">
                     <Icon className="w-4 h-4 shrink-0" />
                     <span className="truncate">{item.label}</span>
                   </span>
@@ -483,17 +484,24 @@ export function DashboardPage() {
               );
             })}
 
-            {isAdmin && (
-              <div className="pt-3 mt-3 border-t border-neutral-200">
+            <div className="pt-3 mt-3 border-t border-neutral-200 space-y-0.5">
+              <Link
+                to="/waiter"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-neutral-600 hover:bg-neutral-50 hover:text-[#111315] transition-colors whitespace-nowrap"
+              >
+                <BellRing className="w-4 h-4 text-[#0F6E52] shrink-0" />
+                <span>Waiter Console</span>
+              </Link>
+              {isAdmin && (
                 <Link
                   to="/admin"
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-neutral-600 hover:bg-neutral-50 hover:text-[#111315] transition-colors"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-neutral-600 hover:bg-neutral-50 hover:text-[#111315] transition-colors whitespace-nowrap"
                 >
                   <Shield className="w-4 h-4 text-[#0F6E52] shrink-0" />
                   <span>Super Admin</span>
                 </Link>
-              </div>
-            )}
+              )}
+            </div>
           </nav>
         </div>
 
@@ -522,62 +530,77 @@ export function DashboardPage() {
       {/* Main Content Shell */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Sticky Top Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-md border-b border-neutral-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 h-14 sm:h-16 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-lg text-[#111315] hover:bg-neutral-100"
+              className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center -ml-2 rounded-lg text-[#111315] hover:bg-neutral-100 shrink-0"
               aria-label="Open navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="flex items-center gap-2 text-sm text-neutral-500 truncate">
-              <span className="hidden md:inline-flex px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[#0F6E52] text-[11px] font-semibold uppercase tracking-wider shrink-0">
-                Owner Console
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-neutral-500 min-w-0">
+              <span className="hidden md:inline-flex px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[#0F6E52] text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap shrink-0">
+                Owner
               </span>
-              <span className="hidden sm:inline truncate">
+              <span className="hidden sm:inline truncate max-w-[140px] lg:max-w-[200px]">
                 {activeRestaurant?.name || 'Workspace'}
               </span>
-              {activeRestaurant && <span className="hidden sm:inline">/</span>}
+              {activeRestaurant && <span className="hidden sm:inline shrink-0">/</span>}
               <span className="font-semibold text-[#111315] truncate">
                 {NAV_ITEMS.find((n) => n.key === tab)?.label}
               </span>
             </div>
           </div>
 
-          {activeRestaurant && (
-            <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {isAdmin && (
               <Link
-                to="/waiter"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-xs font-semibold text-[#111315] hover:bg-neutral-50 whitespace-nowrap"
-                title="Switch to the simplified floor view built for waiters"
+                to="/admin"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] px-2 sm:px-3 rounded-lg border border-neutral-200 bg-white text-xs font-semibold text-[#111315] hover:bg-neutral-50 whitespace-nowrap shrink-0"
+                title="Open Super Admin Console"
+                aria-label="Open Super Admin Console"
               >
-                <BellRing className="w-3.5 h-3.5 text-[#0F6E52]" />
-                <span className="hidden sm:inline">Waiter View</span>
+                <Shield className="w-3.5 h-3.5 text-[#0F6E52] shrink-0" />
+                <span className="hidden sm:inline">Super Admin</span>
               </Link>
-              <button
-                type="button"
-                onClick={() => setPreviewOpen(true)}
-                className="xl:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white text-xs font-medium text-[#111315] hover:bg-neutral-50 whitespace-nowrap cursor-pointer"
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>Preview</span>
-              </button>
-              <Link
-                to={`/r/${encodeURIComponent(activeRestaurant.slug)}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#111315] text-white text-xs font-semibold hover:bg-neutral-800 whitespace-nowrap"
-              >
-                <span className="hidden sm:inline">/r/{activeRestaurant.slug}</span>
-                <span className="sm:hidden">Live</span>
-                <ExternalLink className="w-3 h-3" />
-              </Link>
-            </div>
-          )}
+            )}
+            {activeRestaurant && (
+              <>
+                <Link
+                  to="/waiter"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] px-2 sm:px-3 rounded-lg border border-neutral-200 bg-white text-xs font-semibold text-[#111315] hover:bg-neutral-50 whitespace-nowrap shrink-0"
+                  title="Switch to the simplified floor view built for waiters"
+                  aria-label="Waiter View"
+                >
+                  <BellRing className="w-3.5 h-3.5 text-[#0F6E52] shrink-0" />
+                  <span className="hidden sm:inline">Waiter View</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setPreviewOpen(true)}
+                  className="xl:hidden inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] px-2 sm:px-3 rounded-lg border border-neutral-200 bg-white text-xs font-medium text-[#111315] hover:bg-neutral-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  aria-label="Preview mobile hub"
+                >
+                  <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">Preview</span>
+                </button>
+                <Link
+                  to={`/r/${encodeURIComponent(activeRestaurant.slug)}`}
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 sm:px-3 rounded-lg bg-[#111315] text-white text-xs font-semibold hover:bg-neutral-800 whitespace-nowrap shrink-0"
+                >
+                  <span className="hidden md:inline max-w-[140px] truncate">/r/{activeRestaurant.slug}</span>
+                  <span className="md:hidden">Live</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </Link>
+              </>
+            )}
+          </div>
         </header>
 
         {/* Body + Optional Live Mobile Preview */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
+        <main className="flex-1 px-3.5 pt-4 pb-24 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
           {loadingList ? (
             <div className="space-y-4 animate-pulse">
               <div className="h-8 w-56 rounded-xl bg-neutral-200" />
@@ -646,7 +669,7 @@ export function DashboardPage() {
                               <p className="text-sm font-semibold text-amber-950">
                                 Payment Reminder ·{' '}
                                 <span className="font-mono tabular-nums">
-                                  ₹{(latest?.amountDue ?? subscription?.monthlyPrice ?? 1499).toLocaleString('en-IN')}
+                                  ₹{(latest?.amountDue ?? subscription?.monthlyPrice ?? PLAN_CATALOG.starter.price).toLocaleString('en-IN')}
                                 </span>
                                 {(latest?.dueDate || subscription?.dueDate) && (
                                   <span className="font-normal text-amber-800">
@@ -836,14 +859,75 @@ export function DashboardPage() {
         </main>
       </div>
 
+      {/* Mobile Bottom Owner Quick Nav */}
+      {activeRestaurant && (
+        <nav
+          aria-label="Owner quick navigation"
+          className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-1.5 pt-1.5 pb-safe grid grid-cols-5 gap-1"
+        >
+          {(
+            [
+              { key: 'overview', label: 'Home', icon: LayoutDashboard, badge: 0 },
+              {
+                key: 'orders',
+                label: 'Orders',
+                icon: BellRing,
+                badge:
+                  waiterCalls.filter((c) => c.status !== 'resolved').length +
+                  tableOrders.filter((o) => o.status === 'pending' || o.status === 'preparing')
+                    .length +
+                  directPayments.filter((p) => p.status === 'submitted').length,
+              },
+              { key: 'menu', label: 'Menu', icon: UtensilsCrossed, badge: 0 },
+              { key: 'tables', label: 'Tables', icon: LayoutGrid, badge: 0 },
+            ] as const
+          ).map((item) => {
+            const Icon = item.icon;
+            const active = tab === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setTab(item.key)}
+                className={`relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-colors cursor-pointer ${
+                  active ? 'text-[#0F6E52] bg-emerald-50/80 font-semibold' : 'text-neutral-500'
+                }`}
+              >
+                <div className="relative">
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {item.badge > 0 && (
+                    <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-mono font-bold flex items-center justify-center leading-none tabular-nums">
+                      {item.badge > 99 ? '99+' : item.badge}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] leading-none whitespace-nowrap">{item.label}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-colors cursor-pointer ${
+              !['overview', 'orders', 'menu', 'tables'].includes(tab)
+                ? 'text-[#0F6E52] bg-emerald-50/80 font-semibold'
+                : 'text-neutral-500'
+            }`}
+          >
+            <Menu className="w-4 h-4 shrink-0" />
+            <span className="text-[10px] leading-none whitespace-nowrap">More</span>
+          </button>
+        </nav>
+      )}
+
       {/* Mobile Preview Drawer Modal */}
       {previewOpen && activeRestaurant && (
         <div
-          className="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px] xl:hidden"
+          className="fixed inset-0 z-[75] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-[2px] xl:hidden"
           onClick={() => setPreviewOpen(false)}
         >
           <div
-            className="relative w-full max-w-[360px] h-[82vh] rounded-[34px] border-[6px] border-[#111315] bg-white overflow-hidden shadow-2xl flex flex-col"
+            className="relative w-full max-w-[360px] h-[84dvh] max-h-[680px] rounded-[34px] border-[6px] border-[#111315] bg-white overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 py-2 bg-[#111315] text-white flex items-center justify-between text-xs shrink-0">
@@ -851,7 +935,7 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setPreviewOpen(false)}
-                className="p-1 text-neutral-400 hover:text-white"
+                className="p-1.5 text-neutral-400 hover:text-white"
                 aria-label="Close preview"
               >
                 <X className="w-4 h-4" />
@@ -873,14 +957,16 @@ export function DashboardPage() {
 
       {/* Create Restaurant Modal */}
       {createOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
-          <div className="bg-white text-[#111315] border border-neutral-200 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-[2px]">
+          <div className="bg-white text-[#111315] border border-neutral-200 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6 max-h-[92dvh] overflow-y-auto shadow-2xl">
+            <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-3 sm:hidden" />
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-[#111315]">Create restaurant hub</h2>
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
-                className="p-1 text-neutral-400 hover:text-[#111315]"
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center text-neutral-400 hover:text-[#111315]"
+                aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
               </button>

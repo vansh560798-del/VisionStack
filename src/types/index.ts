@@ -323,3 +323,36 @@ export interface RestaurantBundle {
   paymentMethod: PaymentMethod | null;
   isDemoFallback?: boolean;
 }
+
+export interface AdminVenueStats {
+  views: number;
+  clicks: number;
+  cards: number;
+  nfcScans: number;
+  qrScans: number;
+  directViews: number;
+  orderRevenue: number;
+  directPayRevenue: number;
+  diningRevenue: number;
+  orderCount: number;
+}
+
+export interface AdminScanEvent {
+  dateKey: string;
+  source: TrafficSource;
+  restaurantId: string;
+}
+
+export interface AdminClickEvent {
+  dateKey: string;
+  source: TrafficSource;
+  restaurantId: string;
+}
+
+export interface AdminRevenueEvent {
+  dateKey: string;
+  amount: number;
+  kind: 'order' | 'direct_payment';
+  restaurantId: string;
+}
+

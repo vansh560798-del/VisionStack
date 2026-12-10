@@ -141,18 +141,18 @@ export function AnalyticsTab({ pageViews, linkClicks, nfcCards, onRefresh }: Ana
       </div>
 
       {/* KPI Row */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
         {[
           { label: 'Unique Visitors', value: data.uniqueVisitors },
           { label: 'Page Views', value: data.totalViews },
           { label: 'Link Clicks', value: data.totalClicks },
           { label: 'Menu Views', value: data.menuViews },
           { label: 'Review Clicks', value: data.reviewClicks },
-          { label: 'Payment QR Views', value: data.paymentViews },
+          { label: 'Payment QR', value: data.paymentViews },
         ].map((metric) => (
           <div key={metric.label} className="bg-white border border-neutral-200 rounded-xl p-4">
-            <p className="text-[11px] font-medium text-neutral-500">{metric.label}</p>
-            <p className="mt-2 text-2xl font-bold font-mono tabular-nums text-[#111315]">
+            <p className="text-[11px] font-medium text-neutral-500 truncate">{metric.label}</p>
+            <p className="mt-1.5 text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#111315]">
               {metric.value}
             </p>
           </div>
@@ -263,32 +263,51 @@ export function AnalyticsTab({ pageViews, linkClicks, nfcCards, onRefresh }: Ana
             Add cards in NFC & QR Management to compare individual table performance.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
-                <tr>
-                  <th className="text-left font-medium px-5 py-2.5">Card</th>
-                  <th className="text-left font-medium px-5 py-2.5">Zone</th>
-                  <th className="text-left font-medium px-5 py-2.5">Type</th>
-                  <th className="text-right font-medium px-5 py-2.5">Views</th>
-                  <th className="text-right font-medium px-5 py-2.5">Clicks</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100">
-                {data.cardRows.map((row) => (
-                  <tr key={row.id} className="hover:bg-neutral-50/70">
-                    <td className="px-5 py-2.5 font-medium text-[#111315]">
-                      {row.label} <span className="text-xs font-mono text-neutral-400">({row.code})</span>
-                    </td>
-                    <td className="px-5 py-2.5 text-neutral-600">{row.locationTag}</td>
-                    <td className="px-5 py-2.5 text-xs font-mono uppercase text-neutral-600">{row.sourceType}</td>
-                    <td className="px-5 py-2.5 text-right font-mono tabular-nums">{row.views}</td>
-                    <td className="px-5 py-2.5 text-right font-mono tabular-nums">{row.clicks}</td>
+          <>
+            <div className="md:hidden divide-y divide-neutral-100">
+              {data.cardRows.map((row) => (
+                <div key={row.id} className="p-4 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#111315] truncate">{row.label}</p>
+                    <p className="text-xs text-neutral-500 mt-0.5 truncate">
+                      <span className="font-mono uppercase">{row.sourceType}</span> · {row.locationTag} ·{' '}
+                      <span className="font-mono">{row.code}</span>
+                    </p>
+                  </div>
+                  <div className="text-right font-mono tabular-nums shrink-0">
+                    <p className="text-xs font-semibold text-[#111315]">{row.views} views</p>
+                    <p className="text-[11px] text-neutral-500">{row.clicks} clicks</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
+                  <tr>
+                    <th className="text-left font-medium px-5 py-2.5">Card</th>
+                    <th className="text-left font-medium px-5 py-2.5">Zone</th>
+                    <th className="text-left font-medium px-5 py-2.5">Type</th>
+                    <th className="text-right font-medium px-5 py-2.5">Views</th>
+                    <th className="text-right font-medium px-5 py-2.5">Clicks</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-neutral-100">
+                  {data.cardRows.map((row) => (
+                    <tr key={row.id} className="hover:bg-neutral-50/70">
+                      <td className="px-5 py-2.5 font-medium text-[#111315]">
+                        {row.label} <span className="text-xs font-mono text-neutral-400">({row.code})</span>
+                      </td>
+                      <td className="px-5 py-2.5 text-neutral-600">{row.locationTag}</td>
+                      <td className="px-5 py-2.5 text-xs font-mono uppercase text-neutral-600">{row.sourceType}</td>
+                      <td className="px-5 py-2.5 text-right font-mono tabular-nums">{row.views}</td>
+                      <td className="px-5 py-2.5 text-right font-mono tabular-nums">{row.clicks}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

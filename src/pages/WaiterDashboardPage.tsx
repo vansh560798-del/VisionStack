@@ -13,6 +13,7 @@ import {
   LogOut,
   RefreshCw,
   Search,
+  Shield,
   Sparkles,
   Users,
   Volume2,
@@ -143,7 +144,7 @@ function playSoftServiceChime() {
 }
 
 export function WaiterDashboardPage() {
-  const { firebaseUser, profile, authReady, logout } = useAuth();
+  const { firebaseUser, profile, isAdmin, authReady, logout } = useAuth();
   const toast = useToast();
 
   const [section, setSection] = useState<WaiterSection>('board');
@@ -414,20 +415,20 @@ export function WaiterDashboardPage() {
   return (
     <div className="min-h-screen bg-[#F7F8F7] text-[#111315] flex flex-col">
       {/* Compact Floor Service Top Bar */}
-      <header className="sticky top-0 z-40 bg-[#111315] text-white border-b border-neutral-800 px-4 sm:px-6 py-3">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+      <header className="sticky top-0 z-40 h-14 sm:h-16 bg-[#111315] text-white border-b border-neutral-800 px-3 sm:px-6 flex items-center">
+        <div className="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-white shrink-0"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-sm sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
             >
-              <span className="w-6 h-6 rounded-md bg-[#0F6E52] text-white text-xs font-bold flex items-center justify-center">
+              <span className="w-6 h-6 rounded-md bg-[#0F6E52] text-white text-xs font-bold flex items-center justify-center shrink-0">
                 V
               </span>
-              <span>VisionStack</span>
+              <span className="hidden xs:inline sm:inline">VisionStack</span>
             </Link>
-            <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/35 text-[11px] font-semibold uppercase tracking-wider text-emerald-300 shrink-0">
-              Waiter Floor Console
+            <span className="hidden sm:inline-flex px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/35 text-[11px] font-semibold uppercase tracking-wider text-emerald-300 whitespace-nowrap shrink-0">
+              Waiter Console
             </span>
 
             {venues.length > 0 && (
@@ -435,7 +436,7 @@ export function WaiterDashboardPage() {
                 value={activeId}
                 onChange={(e) => setActiveId(e.target.value)}
                 aria-label="Select assigned restaurant"
-                className="ml-1 px-2.5 py-1.5 rounded-lg border border-neutral-700 bg-neutral-900 text-xs font-medium text-white focus:outline-none focus:border-[#0F6E52] max-w-[200px] truncate"
+                className="min-h-[36px] px-2 sm:px-2.5 py-1 rounded-lg border border-neutral-700 bg-neutral-900 text-xs font-medium text-white focus:outline-none focus:border-[#0F6E52] max-w-[132px] sm:max-w-[200px] truncate"
               >
                 {venues.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -446,36 +447,49 @@ export function WaiterDashboardPage() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSoundEnabled((s) => !s)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] px-2 sm:px-2.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 soundEnabled
                   ? 'border-neutral-700 bg-neutral-900 text-white'
                   : 'border-neutral-800 bg-transparent text-neutral-400'
               }`}
               title={soundEnabled ? 'Mute floor alerts' : 'Enable alert chime'}
+              aria-label={soundEnabled ? 'Mute floor alerts' : 'Enable alert chime'}
             >
               {soundEnabled ? (
-                <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                <Volume2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               ) : (
-                <VolumeX className="w-3.5 h-3.5" />
+                <VolumeX className="w-3.5 h-3.5 shrink-0" />
               )}
               <span className="hidden sm:inline">{soundEnabled ? 'Chime On' : 'Muted'}</span>
             </button>
 
-            {ownedVenues.length > 0 && (
+            {(ownedVenues.length > 0 || isAdmin) && (
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-neutral-700 bg-neutral-900 text-xs font-semibold text-emerald-300 hover:bg-neutral-800 whitespace-nowrap"
+                className="inline-flex items-center gap-1 min-h-[36px] px-2 sm:px-3 rounded-lg border border-neutral-700 bg-neutral-900 text-xs font-semibold text-emerald-300 hover:bg-neutral-800 whitespace-nowrap shrink-0"
               >
-                <span>Owner Console</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Owner</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
               </Link>
             )}
 
-            <div className="hidden md:flex items-center gap-2 pl-2 ml-1 border-l border-neutral-800 text-right">
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="inline-flex items-center justify-center gap-1 min-h-[36px] min-w-[36px] px-2 sm:px-3 rounded-lg border border-neutral-700 bg-neutral-900 text-xs font-semibold text-white hover:bg-neutral-800 whitespace-nowrap shrink-0"
+                title="Super Admin Console"
+                aria-label="Super Admin Console"
+              >
+                <Shield className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span className="hidden sm:inline">Super Admin</span>
+              </Link>
+            )}
+
+            <div className="hidden lg:flex items-center gap-2 pl-2 ml-1 border-l border-neutral-800 text-right">
               <div className="leading-tight">
                 <p className="text-xs font-semibold text-white truncate max-w-[140px]">
                   {assignments.find((a) => a.restaurantId === activeId)?.staffName ||
@@ -492,7 +506,7 @@ export function WaiterDashboardPage() {
             <button
               type="button"
               onClick={() => void logout()}
-              className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 cursor-pointer"
+              className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 shrink-0 cursor-pointer"
               title="Sign out"
               aria-label="Sign out"
             >
@@ -502,7 +516,7 @@ export function WaiterDashboardPage() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-3.5 sm:px-6 pt-4 pb-24 sm:py-6 md:pb-8 space-y-5 sm:space-y-6">
         {loadingVenues ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 animate-pulse">
             <div className="h-24 rounded-xl bg-neutral-200" />
@@ -674,8 +688,8 @@ export function WaiterDashboardPage() {
               </button>
             </div>
 
-            {/* Mode Tabs */}
-            <div className="inline-flex items-center p-1 rounded-xl border border-neutral-200 bg-white overflow-x-auto no-scrollbar max-w-full">
+            {/* Desktop & Tablet Mode Tabs */}
+            <div className="hidden md:inline-flex items-center p-1 rounded-xl border border-neutral-200 bg-white overflow-x-auto no-scrollbar max-w-full">
               {(
                 [
                   { id: 'board', label: 'Live Floor Board', icon: Sparkles },
@@ -766,7 +780,7 @@ export function WaiterDashboardPage() {
                                   type="button"
                                   disabled={busyId === call.id}
                                   onClick={() => void handleCallStatus(call.id, 'acknowledged')}
-                                  className="flex-1 py-2 px-3 rounded-lg border border-neutral-200 bg-white text-xs font-semibold text-[#111315] hover:bg-neutral-50 cursor-pointer"
+                                  className="flex-1 min-h-[44px] sm:min-h-0 py-2 px-3 rounded-lg border border-neutral-200 bg-white text-xs font-semibold text-[#111315] hover:bg-neutral-50 cursor-pointer"
                                 >
                                   On My Way
                                 </button>
@@ -775,7 +789,7 @@ export function WaiterDashboardPage() {
                                 type="button"
                                 disabled={busyId === call.id}
                                 onClick={() => void handleCallStatus(call.id, 'resolved')}
-                                className="flex-1 py-2 px-3 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] inline-flex items-center justify-center gap-1 cursor-pointer"
+                                className="flex-1 min-h-[44px] sm:min-h-0 py-2 px-3 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] inline-flex items-center justify-center gap-1 cursor-pointer"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Mark Resolved</span>
@@ -831,7 +845,7 @@ export function WaiterDashboardPage() {
                                 type="button"
                                 disabled={busyId === payment.id}
                                 onClick={() => void handlePaymentAction(payment, 'verified')}
-                                className="flex-1 py-2 px-3 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] inline-flex items-center justify-center gap-1 cursor-pointer"
+                                className="flex-1 min-h-[44px] sm:min-h-0 py-2 px-3 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] inline-flex items-center justify-center gap-1 cursor-pointer"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Verify Received</span>
@@ -840,7 +854,7 @@ export function WaiterDashboardPage() {
                                 type="button"
                                 disabled={busyId === payment.id}
                                 onClick={() => void handlePaymentAction(payment, 'rejected')}
-                                className="py-2 px-3 rounded-lg border border-neutral-200 bg-white text-xs font-medium text-neutral-700 hover:bg-neutral-50 cursor-pointer"
+                                className="min-h-[44px] sm:min-h-0 py-2 px-3.5 rounded-lg border border-neutral-200 bg-white text-xs font-medium text-neutral-700 hover:bg-neutral-50 cursor-pointer"
                               >
                                 Reject
                               </button>
@@ -942,7 +956,7 @@ export function WaiterDashboardPage() {
                                         status: meta.nextAction!.status,
                                       })
                                     }
-                                    className="px-3.5 py-2 rounded-lg bg-[#111315] text-white text-xs font-semibold hover:bg-neutral-800 cursor-pointer"
+                                    className="min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-lg bg-[#111315] text-white text-xs font-semibold hover:bg-neutral-800 cursor-pointer"
                                   >
                                     {meta.nextAction.label}
                                   </button>
@@ -954,7 +968,7 @@ export function WaiterDashboardPage() {
                                     onClick={() =>
                                       void handleOrderUpdate(order.id, { paymentStatus: 'paid' })
                                     }
-                                    className="px-3 py-2 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] inline-flex items-center gap-1 cursor-pointer"
+                                    className="min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] inline-flex items-center gap-1 cursor-pointer"
                                   >
                                     <CheckCircle2 className="w-3.5 h-3.5" />
                                     <span>Mark Paid</span>
@@ -1424,16 +1438,58 @@ export function WaiterDashboardPage() {
         )}
       </main>
 
+      {/* Mobile Bottom Floor Navigation Bar */}
+      {activeRestaurant && (
+        <nav
+          aria-label="Floor navigation"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200 px-1.5 pt-1.5 pb-safe grid grid-cols-5 gap-1"
+        >
+          {(
+            [
+              { id: 'board', label: 'Board', icon: Sparkles, count: 0 },
+              { id: 'calls', label: 'Calls', icon: BellRing, count: activeCalls.length },
+              { id: 'orders', label: 'Orders', icon: ClipboardList, count: openOrders.length },
+              { id: 'tables', label: 'Tables', icon: LayoutGrid, count: 0 },
+              { id: 'payments', label: 'Pay', icon: Wallet, count: pendingPayments.length },
+            ] as const
+          ).map((item) => {
+            const Icon = item.icon;
+            const active = section === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSection(item.id)}
+                className={`relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-colors cursor-pointer ${
+                  active ? 'text-[#0F6E52] bg-emerald-50/80 font-semibold' : 'text-neutral-500'
+                }`}
+              >
+                <div className="relative">
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {item.count > 0 && (
+                    <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-mono font-bold flex items-center justify-center leading-none tabular-nums">
+                      {item.count > 99 ? '99+' : item.count}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] leading-none whitespace-nowrap">{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
+
       {/* Edit Table Floor Note Modal */}
       {editingNoteTable && (
         <div
-          className="fixed inset-0 z-[75] flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[75] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-[2px]"
           onClick={() => setEditingNoteTable(null)}
         >
           <div
-            className="bg-white border border-neutral-200 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4"
+            className="bg-white border border-neutral-200 rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-5 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
+            <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto sm:hidden" />
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-[#111315]">
                 Note for {editingNoteTable.label}
@@ -1441,7 +1497,8 @@ export function WaiterDashboardPage() {
               <button
                 type="button"
                 onClick={() => setEditingNoteTable(null)}
-                className="p-1 text-neutral-400 hover:text-[#111315]"
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center text-neutral-400 hover:text-[#111315]"
+                aria-label="Close note dialog"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1458,7 +1515,7 @@ export function WaiterDashboardPage() {
               <button
                 type="button"
                 onClick={() => setEditingNoteTable(null)}
-                className="px-3.5 py-2 rounded-lg border border-neutral-200 bg-white text-xs font-medium text-neutral-700 hover:bg-neutral-50 cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-lg border border-neutral-200 bg-white text-xs font-medium text-neutral-700 hover:bg-neutral-50 cursor-pointer"
               >
                 Cancel
               </button>
@@ -1466,7 +1523,7 @@ export function WaiterDashboardPage() {
                 type="button"
                 disabled={busyId === editingNoteTable.id}
                 onClick={() => void handleSaveTableNote()}
-                className="px-4 py-2 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-lg bg-[#0F6E52] text-white text-xs font-semibold hover:bg-[#0B5640] cursor-pointer"
               >
                 Save Note
               </button>

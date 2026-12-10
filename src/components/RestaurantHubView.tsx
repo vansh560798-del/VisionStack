@@ -627,25 +627,25 @@ export function RestaurantHubView({
             >
               {!compactPreview && (
                 <div className="mb-5 space-y-2.5">
-                  <div className="grid grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
                     <button
                       type="button"
                       onClick={openMenuWithTablePrompt}
                       style={{ backgroundColor: theme.primaryColor }}
-                      className={`min-h-[64px] px-3 py-3 ${cardRadius} text-white flex flex-col items-center justify-center gap-1.5 text-xs font-semibold transition-transform active:scale-[0.98] hover:opacity-95 cursor-pointer`}
+                      className={`min-h-[62px] px-2 py-2.5 ${cardRadius} text-white flex flex-col items-center justify-center gap-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-center transition-transform active:scale-[0.98] hover:opacity-95 cursor-pointer`}
                     >
                       <UtensilsCrossed className="w-4 h-4 shrink-0" />
-                      <span className="truncate">Browse Menu</span>
+                      <span className="whitespace-nowrap">Open Menu</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setWaiterOpen(true)}
-                      className={`min-h-[64px] px-3 py-3 ${cardRadius} border ${surfaceBorder} ${surfaceBg} flex flex-col items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-[62px] px-2 py-2.5 ${cardRadius} border ${surfaceBorder} ${surfaceBg} flex flex-col items-center justify-center gap-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-center transition-colors cursor-pointer ${
                         isDark ? 'hover:bg-white/5 text-white' : 'hover:bg-neutral-50 text-[#121316]'
                       }`}
                     >
                       <BellRing className="w-4 h-4 shrink-0" style={{ color: theme.primaryColor }} />
-                      <span className="truncate">Call Waiter</span>
+                      <span className="whitespace-nowrap">Call Waiter</span>
                     </button>
                     <button
                       type="button"
@@ -653,12 +653,12 @@ export function RestaurantHubView({
                         setPayPrefill(null);
                         setPayOpen(true);
                       }}
-                      className={`min-h-[64px] px-3 py-3 ${cardRadius} border ${surfaceBorder} ${surfaceBg} flex flex-col items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-[62px] px-2 py-2.5 ${cardRadius} border ${surfaceBorder} ${surfaceBg} flex flex-col items-center justify-center gap-1.5 text-[11px] sm:text-xs font-semibold leading-tight text-center transition-colors cursor-pointer ${
                         isDark ? 'hover:bg-white/5 text-white' : 'hover:bg-neutral-50 text-[#121316]'
                       }`}
                     >
                       <Wallet className="w-4 h-4 shrink-0" style={{ color: theme.primaryColor }} />
-                      <span className="truncate">Send Payment</span>
+                      <span className="whitespace-nowrap">Pay Bill</span>
                     </button>
                   </div>
 
@@ -671,7 +671,7 @@ export function RestaurantHubView({
                         setTablePromptForMenu(false);
                         setTablePromptOpen(true);
                       }}
-                      className={`font-medium hover:underline cursor-pointer ${textMuted}`}
+                      className={`font-medium hover:underline cursor-pointer min-w-0 truncate text-left ${textMuted}`}
                     >
                       {tableConfirmed && tableNumber ? `Seated at Table #${tableNumber} · Change` : 'Set your table number'}
                     </button>
@@ -679,10 +679,10 @@ export function RestaurantHubView({
                       <button
                         type="button"
                         onClick={() => setActivityOpen(true)}
-                        className="inline-flex items-center gap-1.5 font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 font-semibold cursor-pointer whitespace-nowrap shrink-0"
                         style={{ color: theme.primaryColor }}
                       >
-                        <ReceiptText className="w-3.5 h-3.5" />
+                        <ReceiptText className="w-3.5 h-3.5 shrink-0" />
                         <span>
                           Activity ({sessionOrders.length + sessionCalls.length + sessionPayments.length})
                         </span>
@@ -800,13 +800,13 @@ export function RestaurantHubView({
               <button
                 type="button"
                 onClick={() => setActiveView('hub')}
-                className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium pr-2 transition-opacity hover:opacity-75 whitespace-nowrap cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 text-sm font-medium pr-1.5 transition-opacity hover:opacity-75 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 shrink-0" />
                 <span className="hidden sm:inline">Back</span>
               </button>
               <div className="min-w-0">
-                <h2 className={`${headingFont} text-base sm:text-lg font-semibold truncate`}>
+                <h2 className={`${headingFont} text-base sm:text-lg font-semibold truncate leading-tight`}>
                   {restaurant.name} Menu
                 </h2>
                 {!compactPreview && (
@@ -816,7 +816,7 @@ export function RestaurantHubView({
                       setTablePromptForMenu(false);
                       setTablePromptOpen(true);
                     }}
-                    className="text-[11px] font-medium hover:underline cursor-pointer"
+                    className="block text-[11px] font-medium hover:underline cursor-pointer truncate max-w-full"
                     style={{ color: theme.primaryColor }}
                   >
                     {tableNumber ? `Table #${tableNumber} · Change` : 'Select table number'}
@@ -830,10 +830,10 @@ export function RestaurantHubView({
                 <button
                   type="button"
                   onClick={() => setWaiterOpen(true)}
-                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-80`}
+                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-80`}
                   aria-label="Call waiter to table"
                 >
-                  <BellRing className="w-3.5 h-3.5" style={{ color: theme.primaryColor }} />
+                  <BellRing className="w-3.5 h-3.5 shrink-0" style={{ color: theme.primaryColor }} />
                   <span className="hidden sm:inline">Call Waiter</span>
                 </button>
               )}
@@ -841,10 +841,10 @@ export function RestaurantHubView({
                 <button
                   type="button"
                   onClick={() => setChatOpen(true)}
-                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-80`}
+                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-opacity hover:opacity-80`}
                   aria-label="Ask AI for dish suggestions"
                 >
-                  <MessageSquareText className="w-3.5 h-3.5" style={{ color: theme.primaryColor }} />
+                  <MessageSquareText className="w-3.5 h-3.5 shrink-0" style={{ color: theme.primaryColor }} />
                   <span>Ask AI</span>
                 </button>
               )}
@@ -853,9 +853,9 @@ export function RestaurantHubView({
                   href={sanitizeExternalUrl(restaurant.pdfMenuUrl)!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5`}
+                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0`}
                 >
-                  <FileText className="w-3.5 h-3.5" />
+                  <FileText className="w-3.5 h-3.5 shrink-0" />
                   <span className="hidden sm:inline">PDF</span>
                 </a>
               )}
@@ -863,7 +863,7 @@ export function RestaurantHubView({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer`}
+                  className={`min-h-[40px] px-2.5 rounded-lg border ${surfaceBorder} text-xs font-medium inline-flex items-center gap-1.5 shrink-0 cursor-pointer`}
                   aria-label="Print menu"
                 >
                   <Printer className="w-3.5 h-3.5" />
@@ -886,7 +886,7 @@ export function RestaurantHubView({
                 />
               </div>
               <div
-                className={`inline-flex items-center p-1 rounded-xl border ${surfaceBorder} ${surfaceBg} self-start`}
+                className={`inline-flex items-center p-1 rounded-xl border ${surfaceBorder} ${surfaceBg} self-start max-w-full overflow-x-auto no-scrollbar`}
               >
                 {(['all', 'veg', 'vegan', 'non-veg'] as const).map((d) => (
                   <button
@@ -1038,7 +1038,7 @@ export function RestaurantHubView({
                                                 borderColor: theme.primaryColor,
                                                 color: theme.primaryColor,
                                               }}
-                                              className="min-h-[36px] px-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 hover:opacity-85 transition-opacity cursor-pointer"
+                                              className="min-h-[40px] px-3.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 hover:opacity-85 transition-opacity cursor-pointer"
                                               aria-label={`Add ${item.name} to order`}
                                             >
                                               <Plus className="w-3.5 h-3.5" />
@@ -1049,12 +1049,12 @@ export function RestaurantHubView({
                                         return (
                                           <div
                                             style={{ backgroundColor: theme.primaryColor }}
-                                            className="inline-flex items-center rounded-xl text-white overflow-hidden"
+                                            className="inline-flex items-center rounded-xl text-white overflow-hidden min-h-[40px]"
                                           >
                                             <button
                                               type="button"
                                               onClick={() => updateCartQty(item.id, -1)}
-                                              className="w-8 h-8 flex items-center justify-center hover:bg-black/15 cursor-pointer"
+                                              className="w-9 h-9 flex items-center justify-center hover:bg-black/15 cursor-pointer"
                                               aria-label={`Decrease quantity of ${item.name}`}
                                             >
                                               <Minus className="w-3.5 h-3.5" />
@@ -1065,7 +1065,7 @@ export function RestaurantHubView({
                                             <button
                                               type="button"
                                               onClick={() => updateCartQty(item.id, 1)}
-                                              className="w-8 h-8 flex items-center justify-center hover:bg-black/15 cursor-pointer"
+                                              className="w-9 h-9 flex items-center justify-center hover:bg-black/15 cursor-pointer"
                                               aria-label={`Increase quantity of ${item.name}`}
                                             >
                                               <Plus className="w-3.5 h-3.5" />
@@ -1104,7 +1104,7 @@ export function RestaurantHubView({
 
       {/* Sticky Bottom Cart Bar (Menu view only) */}
       {!compactPreview && activeView === 'menu' && cartCount > 0 && !checkoutOpen && (
-        <div className="no-print fixed bottom-4 left-4 right-4 max-w-2xl mx-auto z-30">
+        <div className="no-print fixed bottom-safe-bar left-3 right-3 sm:left-4 sm:right-4 max-w-2xl mx-auto z-30">
           <div className="rounded-2xl bg-[#111315]/95 backdrop-blur-md text-white border border-white/10 px-4 py-2.5 shadow-xl flex items-center justify-between gap-3">
             <div className="min-w-0 pl-1">
               <p className="text-xs text-neutral-300 truncate">
@@ -1246,7 +1246,7 @@ export function RestaurantHubView({
             type="button"
             onClick={() => setChatOpen(true)}
             style={{ backgroundColor: theme.primaryColor }}
-            className="no-print fixed bottom-5 right-5 z-40 min-h-[46px] px-4 rounded-full text-white text-sm font-medium shadow-lg flex items-center gap-2 cursor-pointer transition-transform duration-150 hover:opacity-95 active:scale-[0.97]"
+            className="no-print fixed bottom-safe-bar right-4 sm:right-5 z-40 min-h-[46px] px-4 rounded-full text-white text-sm font-medium shadow-lg flex items-center gap-2 cursor-pointer transition-transform duration-150 hover:opacity-95 active:scale-[0.97]"
             aria-label="Ask AI about the menu"
           >
             <MessageSquareText className="w-4 h-4 shrink-0" />

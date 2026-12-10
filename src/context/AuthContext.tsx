@@ -5,7 +5,7 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { auth, googleProvider } from '../lib/firebase';
+import { ADMIN_EMAIL, auth, googleProvider } from '../lib/firebase';
 import { checkIsAdmin, syncUserProfile } from '../lib/firestoreService';
 import type { UserProfile } from '../types';
 
@@ -35,6 +35,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
       if (user && user.email) {
+        const emailIsAdmin = user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
         try {
           const [synced, adminFlag] = await Promise.all([
             syncUserProfile({
@@ -46,7 +47,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             checkIsAdmin(user.uid, user.email),
           ]);
           setProfile(synced);
-          setIsAdmin(adminFlag || synced.role === 'admin');
+          setIsAdmin(emailIsAdmin || adminFlag || synced.role === 'admin');
         } catch (err) {
           console.error('Failed to synchronize user profile:', err);
           setProfile({
@@ -54,9 +55,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             email: user.email,
             displayName: user.displayName || user.email.split('@')[0],
             photoURL: user.photoURL || '',
-            role: 'owner',
+            role: emailIsAdmin ? 'admin' : 'owner',
           });
-          setIsAdmin(false);
+          setIsAdmin(emailIsAdmin);
         }
       } else {
         setProfile(null);

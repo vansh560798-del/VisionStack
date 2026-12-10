@@ -141,15 +141,31 @@ export function PublicRestaurantPage() {
   return (
     <>
       {canReturnToDashboard && (
-        <div className="no-print sticky top-0 z-40 bg-[#111315] text-white px-4 py-2 flex items-center justify-between text-xs border-b border-neutral-800">
-          <Link
-            to="/dashboard"
-            className="inline-flex items-center gap-1.5 font-medium text-white hover:text-emerald-300 transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Dashboard</span>
-          </Link>
-          <span className="font-mono text-neutral-400 truncate max-w-[200px] sm:max-w-none">
+        <div className="no-print sticky top-0 z-40 bg-[#111315] text-white px-4 py-2 flex items-center justify-between gap-3 text-xs border-b border-neutral-800">
+          <div className="flex items-center gap-3 overflow-x-auto no-scrollbar">
+            <Link
+              to="/dashboard"
+              className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-emerald-300 transition-colors whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              <span>Owner Console</span>
+            </Link>
+            <Link
+              to="/waiter"
+              className="font-medium text-neutral-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              Waiter Console
+            </Link>
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="font-medium text-emerald-300 hover:text-emerald-200 transition-colors whitespace-nowrap shrink-0"
+              >
+                Super Admin
+              </Link>
+            )}
+          </div>
+          <span className="font-mono text-neutral-400 truncate max-w-[140px] sm:max-w-xs shrink-0">
             /r/{bundle.restaurant.slug}
           </span>
         </div>

@@ -116,7 +116,7 @@ export function TablePromptModal({
       onClick={onClose}
     >
       <div
-        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl max-h-[90dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -134,7 +134,7 @@ export function TablePromptModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 shrink-0"
             aria-label="Close table prompt"
           >
             <X className="w-4 h-4" />
@@ -281,7 +281,7 @@ export function CallWaiterModal({
       onClick={onClose}
     >
       <div
-        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl max-h-[90dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -305,7 +305,7 @@ export function CallWaiterModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 shrink-0"
             aria-label="Close call waiter modal"
           >
             <X className="w-4 h-4" />
@@ -592,7 +592,7 @@ export function DirectPayModal({
       onClick={onClose}
     >
       <div
-        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl max-h-[90dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -608,7 +608,7 @@ export function DirectPayModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 shrink-0"
             aria-label="Close payment modal"
           >
             <X className="w-4 h-4" />
@@ -699,15 +699,15 @@ export function DirectPayModal({
                     setAmountInput(e.target.value);
                     setError('');
                   }}
-                  placeholder="500"
+                  placeholder="250"
                   className="w-full min-h-[44px] px-3 text-sm font-mono tabular-nums rounded-xl border border-neutral-200 focus:outline-none focus:border-[#111315]"
                 />
               </div>
             </div>
 
             {!prefillAmount && (
-              <div className="flex items-center gap-2">
-                {[250, 500, 1000, 2000].map((preset) => (
+              <div className="grid grid-cols-4 gap-2">
+                {[100, 250, 500, 1000].map((preset) => (
                   <button
                     key={preset}
                     type="button"
@@ -715,7 +715,7 @@ export function DirectPayModal({
                       setAmountInput(String(preset));
                       setError('');
                     }}
-                    className="flex-1 min-h-[38px] rounded-lg border border-neutral-200 bg-neutral-50 text-xs font-mono font-medium text-neutral-700 hover:bg-neutral-100 tabular-nums cursor-pointer"
+                    className="min-h-[38px] px-1.5 rounded-lg border border-neutral-200 bg-neutral-50 text-[11px] sm:text-xs font-mono font-medium text-neutral-700 hover:bg-neutral-100 tabular-nums whitespace-nowrap cursor-pointer"
                   >
                     {currency}{preset}
                   </button>
@@ -1018,7 +1018,7 @@ export function OrderCheckoutSheet({
       onClick={onClose}
     >
       <div
-        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl max-h-[90dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -1044,7 +1044,7 @@ export function OrderCheckoutSheet({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 shrink-0"
             aria-label="Close order drawer"
           >
             <X className="w-4 h-4" />
@@ -1198,11 +1198,11 @@ export function OrderCheckoutSheet({
 
             {/* Payment choice */}
             <div className="border border-neutral-200 rounded-2xl p-3.5 space-y-3">
-              <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-neutral-100">
+              <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-neutral-100">
                 <button
                   type="button"
                   onClick={() => setPayNow(true)}
-                  className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold leading-tight text-center tabular-nums transition-colors cursor-pointer ${
                     payNow ? 'bg-white text-[#111315] border border-neutral-200 shadow-xs' : 'text-neutral-600'
                   }`}
                 >
@@ -1211,7 +1211,7 @@ export function OrderCheckoutSheet({
                 <button
                   type="button"
                   onClick={() => setPayNow(false)}
-                  className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold leading-tight text-center transition-colors cursor-pointer ${
                     !payNow ? 'bg-white text-[#111315] border border-neutral-200 shadow-xs' : 'text-neutral-600'
                   }`}
                 >
@@ -1342,7 +1342,7 @@ export function GuestActivityModal({
       onClick={onClose}
     >
       <div
-        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[88vh] overflow-y-auto"
+        className="bg-white text-[#111315] border border-neutral-200 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6 shadow-2xl max-h-[88dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-4 sm:hidden" />
@@ -1364,7 +1364,7 @@ export function GuestActivityModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 shrink-0"
             aria-label="Close table activity"
           >
             <X className="w-4 h-4" />

@@ -16,6 +16,7 @@ import type {
   Restaurant,
   Subscription,
 } from '../../types';
+import { PLAN_CATALOG } from '../../lib/demoData';
 import { buildWhatsAppUrl } from '../../lib/validation';
 
 interface PaymentRemindersPanelProps {
@@ -58,7 +59,7 @@ export function buildDefaultReminderMessage(
   restaurant: Restaurant,
   sub?: Subscription
 ): string {
-  const amount = `₹${(sub?.monthlyPrice ?? 1499).toLocaleString('en-IN')}`;
+  const amount = `₹${(sub?.monthlyPrice ?? PLAN_CATALOG.starter.price).toLocaleString('en-IN')}`;
   const planName = sub?.plan ? sub.plan[0].toUpperCase() + sub.plan.slice(1) : 'Starter';
   const duePart = sub?.dueDate ? ` (due ${sub.dueDate})` : '';
   return `Hi ${restaurant.name} team, this is a friendly reminder that your VisionStack ${planName} subscription payment of ${amount}${duePart} is overdue. Please settle your balance to keep your NFC & QR hub active.`;
@@ -153,7 +154,7 @@ export function PaymentRemindersPanel({
 
   const handleAlertAdminWhatsApp = (r: Restaurant) => {
     const sub = subMap[r.id];
-    const amount = `₹${(sub?.monthlyPrice ?? 1499).toLocaleString('en-IN')}`;
+    const amount = `₹${(sub?.monthlyPrice ?? PLAN_CATALOG.starter.price).toLocaleString('en-IN')}`;
     const duePart = sub?.dueDate ? ` (due ${sub.dueDate})` : '';
     const ownerInfo = r.ownerEmail || r.contactEmail || 'unknown email';
     const text = `[VisionStack Late Payment Alert] ${r.name} (/r/${r.slug}) is past due for ${amount}${duePart}. Owner: ${ownerInfo}${
@@ -309,7 +310,7 @@ export function PaymentRemindersPanel({
                           {overdue ? 'Past due' : 'Due soon'}
                         </span>
                         <span className="text-xs font-mono tabular-nums text-neutral-600">
-                          ₹{(sub?.monthlyPrice ?? 1499).toLocaleString('en-IN')}/mo ·{' '}
+                          ₹{(sub?.monthlyPrice ?? PLAN_CATALOG.starter.price).toLocaleString('en-IN')}/mo ·{' '}
                           {sub?.plan ?? 'starter'}
                         </span>
                       </div>
@@ -411,80 +412,136 @@ export function PaymentRemindersPanel({
             No payment reminders sent yet.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
-                <tr>
-                  <th className="text-left font-medium px-5 py-3">Restaurant</th>
-                  <th className="text-left font-medium px-5 py-3">Channel</th>
-                  <th className="text-right font-medium px-5 py-3">Amount</th>
-                  <th className="text-left font-medium px-5 py-3">Status</th>
-                  <th className="text-right font-medium px-5 py-3">Sent</th>
-                  <th className="text-right font-medium px-5 py-3">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100">
-                {reminders.map((rem) => (
-                  <tr key={rem.id} className="hover:bg-neutral-50">
-                    <td className="px-5 py-3">
-                      <p className="font-medium text-[#111315]">{rem.restaurantName}</p>
-                      <p className="text-[11px] text-neutral-500 truncate max-w-xs">
-                        {rem.ownerEmail} · {rem.message}
+          <>
+            <div className="md:hidden divide-y divide-neutral-100">
+              {reminders.map((rem) => (
+                <div key={rem.id} className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm text-[#111315] truncate">{rem.restaurantName}</p>
+                      <p className="text-[11px] text-neutral-500 truncate">
+                        {rem.channel === 'in_app' ? 'In-App Banner' : rem.channel} ·{' '}
+                        {rem.createdAt ? rem.createdAt.toLocaleDateString() : '—'}
                       </p>
-                    </td>
-                    <td className="px-5 py-3 text-xs capitalize text-neutral-600 whitespace-nowrap">
-                      {rem.channel === 'in_app' ? 'In-App Banner' : rem.channel}
-                    </td>
-                    <td className="px-5 py-3 text-right font-mono tabular-nums text-xs text-[#111315]">
+                    </div>
+                    <span className="font-mono tabular-nums text-xs font-semibold text-[#111315] shrink-0">
                       ₹{rem.amountDue.toLocaleString('en-IN')}
-                    </td>
-                    <td className="px-5 py-3 text-xs whitespace-nowrap">
-                      <span
-                        className={`font-medium ${
-                          rem.status === 'resolved'
-                            ? 'text-[#0F6E52]'
-                            : rem.status === 'acknowledged'
-                            ? 'text-amber-700'
-                            : 'text-red-600'
-                        }`}
-                      >
-                        {rem.status === 'resolved'
-                          ? 'Paid / Resolved'
+                    </span>
+                  </div>
+                  <p className="text-xs text-neutral-600 line-clamp-2">{rem.message}</p>
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span
+                      className={`text-xs font-medium ${
+                        rem.status === 'resolved'
+                          ? 'text-[#0F6E52]'
                           : rem.status === 'acknowledged'
-                          ? 'Seen by owner'
-                          : 'Unread'}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3 text-right text-xs font-mono tabular-nums text-neutral-500 whitespace-nowrap">
-                      {rem.createdAt ? rem.createdAt.toLocaleDateString() : '—'}
-                    </td>
-                    <td className="px-5 py-3 text-right whitespace-nowrap">
-                      {rem.status !== 'resolved' ? (
-                        <button
-                          type="button"
-                          disabled={resolvingId === rem.id}
-                          onClick={async () => {
-                            setResolvingId(rem.id);
-                            try {
-                              await onResolveReminder(rem.id);
-                            } finally {
-                              setResolvingId(null);
-                            }
-                          }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50 text-[#0F6E52] text-xs font-medium hover:bg-emerald-100 disabled:opacity-50 cursor-pointer"
-                        >
-                          <Check className="w-3 h-3" />
-                          <span>Mark Paid</span>
-                        </button>
-                      ) : (
-                        <span className="text-xs text-neutral-400">Closed</span>
-                      )}
-                    </td>
+                          ? 'text-amber-700'
+                          : 'text-red-600'
+                      }`}
+                    >
+                      {rem.status === 'resolved'
+                        ? 'Paid / Resolved'
+                        : rem.status === 'acknowledged'
+                        ? 'Seen by owner'
+                        : 'Unread'}
+                    </span>
+                    {rem.status !== 'resolved' && (
+                      <button
+                        type="button"
+                        disabled={resolvingId === rem.id}
+                        onClick={async () => {
+                          setResolvingId(rem.id);
+                          try {
+                            await onResolveReminder(rem.id);
+                          } finally {
+                            setResolvingId(null);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1 rounded-lg border border-emerald-200 bg-emerald-50 text-[#0F6E52] text-xs font-medium hover:bg-emerald-100 disabled:opacity-50 cursor-pointer"
+                      >
+                        <Check className="w-3 h-3" />
+                        <span>Mark Paid</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
+                  <tr>
+                    <th className="text-left font-medium px-5 py-3">Restaurant</th>
+                    <th className="text-left font-medium px-5 py-3">Channel</th>
+                    <th className="text-right font-medium px-5 py-3">Amount</th>
+                    <th className="text-left font-medium px-5 py-3">Status</th>
+                    <th className="text-right font-medium px-5 py-3">Sent</th>
+                    <th className="text-right font-medium px-5 py-3">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-neutral-100">
+                  {reminders.map((rem) => (
+                    <tr key={rem.id} className="hover:bg-neutral-50">
+                      <td className="px-5 py-3">
+                        <p className="font-medium text-[#111315]">{rem.restaurantName}</p>
+                        <p className="text-[11px] text-neutral-500 truncate max-w-xs">
+                          {rem.ownerEmail} · {rem.message}
+                        </p>
+                      </td>
+                      <td className="px-5 py-3 text-xs capitalize text-neutral-600 whitespace-nowrap">
+                        {rem.channel === 'in_app' ? 'In-App Banner' : rem.channel}
+                      </td>
+                      <td className="px-5 py-3 text-right font-mono tabular-nums text-xs text-[#111315]">
+                        ₹{rem.amountDue.toLocaleString('en-IN')}
+                      </td>
+                      <td className="px-5 py-3 text-xs whitespace-nowrap">
+                        <span
+                          className={`font-medium ${
+                            rem.status === 'resolved'
+                              ? 'text-[#0F6E52]'
+                              : rem.status === 'acknowledged'
+                              ? 'text-amber-700'
+                              : 'text-red-600'
+                          }`}
+                        >
+                          {rem.status === 'resolved'
+                            ? 'Paid / Resolved'
+                            : rem.status === 'acknowledged'
+                            ? 'Seen by owner'
+                            : 'Unread'}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3 text-right text-xs font-mono tabular-nums text-neutral-500 whitespace-nowrap">
+                        {rem.createdAt ? rem.createdAt.toLocaleDateString() : '—'}
+                      </td>
+                      <td className="px-5 py-3 text-right whitespace-nowrap">
+                        {rem.status !== 'resolved' ? (
+                          <button
+                            type="button"
+                            disabled={resolvingId === rem.id}
+                            onClick={async () => {
+                              setResolvingId(rem.id);
+                              try {
+                                await onResolveReminder(rem.id);
+                              } finally {
+                                setResolvingId(null);
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50 text-[#0F6E52] text-xs font-medium hover:bg-emerald-100 disabled:opacity-50 cursor-pointer"
+                          >
+                            <Check className="w-3 h-3" />
+                            <span>Mark Paid</span>
+                          </button>
+                        ) : (
+                          <span className="text-xs text-neutral-400">Closed</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

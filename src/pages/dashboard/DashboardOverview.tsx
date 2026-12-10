@@ -131,69 +131,69 @@ export function DashboardOverview({
       </div>
 
       {/* Primary KPI Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-neutral-200 rounded-xl p-5">
-          <div className="flex items-center justify-between text-neutral-500 text-xs font-medium">
-            <span>Total Page Views</span>
-            <Eye className="w-4 h-4 text-[#0F6E52]" />
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2 text-neutral-500 text-xs font-medium">
+            <span className="truncate">Total Page Views</span>
+            <Eye className="w-4 h-4 text-[#0F6E52] shrink-0" />
           </div>
-          <p className="mt-3 text-3xl font-bold font-mono tabular-nums text-[#111315]">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#111315]">
             {stats.totalViews}
           </p>
-          <p className="mt-1 text-xs text-neutral-500 tabular-nums">
+          <p className="mt-1 text-[11px] sm:text-xs text-neutral-500 tabular-nums truncate">
             {stats.nfcTraffic} NFC · {stats.qrTraffic} QR · {stats.directTraffic} direct
           </p>
         </div>
 
-        <div className="bg-white border border-neutral-200 rounded-xl p-5">
-          <div className="flex items-center justify-between text-neutral-500 text-xs font-medium">
-            <span>Total Link Clicks</span>
-            <MousePointerClick className="w-4 h-4 text-[#0F6E52]" />
+        <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2 text-neutral-500 text-xs font-medium">
+            <span className="truncate">Total Link Clicks</span>
+            <MousePointerClick className="w-4 h-4 text-[#0F6E52] shrink-0" />
           </div>
-          <p className="mt-3 text-3xl font-bold font-mono tabular-nums text-[#111315]">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#111315]">
             {stats.totalClicks}
           </p>
-          <p className="mt-1 text-xs text-neutral-500 tabular-nums">
+          <p className="mt-1 text-[11px] sm:text-xs text-neutral-500 tabular-nums truncate">
             {stats.totalViews > 0
               ? `${Math.round((stats.totalClicks / stats.totalViews) * 100)}% engagement rate`
               : `${links.filter((l) => l.enabled).length} active links`}
           </p>
         </div>
 
-        <div className="bg-white border border-neutral-200 rounded-xl p-5">
-          <div className="flex items-center justify-between text-neutral-500 text-xs font-medium">
-            <span>Menu Opens</span>
-            <UtensilsCrossed className="w-4 h-4 text-[#0F6E52]" />
+        <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2 text-neutral-500 text-xs font-medium">
+            <span className="truncate">Menu Opens</span>
+            <UtensilsCrossed className="w-4 h-4 text-[#0F6E52] shrink-0" />
           </div>
-          <p className="mt-3 text-3xl font-bold font-mono tabular-nums text-[#111315]">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#111315]">
             {stats.menuClicks}
           </p>
           <button
             type="button"
             onClick={() => onNavigateTab('menu')}
-            className="mt-1 text-xs text-[#0F6E52] font-semibold hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+            className="mt-1 text-[11px] sm:text-xs text-[#0F6E52] font-semibold hover:underline inline-flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
           >
             <span>Edit digital menu</span>
-            <ArrowUpRight className="w-3 h-3" />
+            <ArrowUpRight className="w-3 h-3 shrink-0" />
           </button>
         </div>
 
-        <div className="bg-white border border-neutral-200 rounded-xl p-5">
-          <div className="flex items-center justify-between text-neutral-500 text-xs font-medium">
-            <span>Google Review Clicks</span>
-            <Star className="w-4 h-4 text-amber-500" />
+        <div className="bg-white border border-neutral-200 rounded-xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2 text-neutral-500 text-xs font-medium">
+            <span className="truncate">Review Clicks</span>
+            <Star className="w-4 h-4 text-amber-500 shrink-0" />
           </div>
-          <p className="mt-3 text-3xl font-bold font-mono tabular-nums text-[#111315]">
+          <p className="mt-2.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#111315]">
             {stats.reviewClicks}
           </p>
-          <p className="mt-1 text-xs text-neutral-500 tabular-nums">
+          <p className="mt-1 text-[11px] sm:text-xs text-neutral-500 tabular-nums truncate">
             {nfcCards.length} tracked cards configured
           </p>
         </div>
       </div>
 
       {/* Quick Operations Shortcuts */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
         {[
           {
             tab: 'orders',
@@ -226,13 +226,13 @@ export function DashboardOverview({
               key={item.tab}
               type="button"
               onClick={() => onNavigateTab(item.tab)}
-              className="bg-white border border-neutral-200 rounded-xl p-4 text-left hover:border-[#0F6E52] transition-colors flex items-center justify-between gap-3 cursor-pointer"
+              className="bg-white border border-neutral-200 rounded-xl p-3.5 sm:p-4 text-left hover:border-[#0F6E52] transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
             >
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-[#111315] truncate">{item.title}</p>
                 <p className="text-[11px] text-neutral-500 truncate mt-0.5">{item.desc}</p>
               </div>
-              <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#0F6E52] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-50 text-[#0F6E52] flex items-center justify-center shrink-0">
                 <Icon className="w-4 h-4" />
               </div>
             </button>
@@ -256,8 +256,8 @@ export function DashboardOverview({
               Full analytics
             </button>
           </div>
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-56 sm:h-64 w-full min-w-0">
+            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <AreaChart data={stats.last14Days} margin={{ top: 6, right: 6, left: -24, bottom: 0 }}>
                 <defs>
                   <linearGradient id="viewsGrad" x1="0" y1="0" x2="0" y2="1">
@@ -350,37 +350,59 @@ export function DashboardOverview({
             .
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
-                <tr>
-                  <th className="text-left font-medium px-5 py-2.5">Event</th>
-                  <th className="text-left font-medium px-5 py-2.5">Details</th>
-                  <th className="text-right font-medium px-5 py-2.5">Time</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100">
-                {stats.recentActivity.map((act) => (
-                  <tr key={act.id} className="hover:bg-neutral-50">
-                    <td className="px-5 py-2.5 font-medium text-[#111315] whitespace-nowrap">
-                      {act.kind}
-                    </td>
-                    <td className="px-5 py-2.5 text-neutral-600">{act.detail}</td>
-                    <td className="px-5 py-2.5 text-right text-xs font-mono tabular-nums text-neutral-500 whitespace-nowrap">
-                      {act.time
-                        ? act.time.toLocaleString(undefined, {
-                            month: 'short',
-                            day: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                          })
-                        : 'Just now'}
-                    </td>
+          <>
+            <div className="md:hidden divide-y divide-neutral-100">
+              {stats.recentActivity.map((act) => (
+                <div key={act.id} className="px-4 py-3 flex items-start justify-between gap-3 text-xs">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[#111315]">{act.kind}</p>
+                    <p className="text-neutral-600 truncate mt-0.5">{act.detail}</p>
+                  </div>
+                  <span className="font-mono tabular-nums text-[11px] text-neutral-500 shrink-0 whitespace-nowrap">
+                    {act.time
+                      ? act.time.toLocaleString(undefined, {
+                          month: 'short',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })
+                      : 'Just now'}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
+                  <tr>
+                    <th className="text-left font-medium px-5 py-2.5">Event</th>
+                    <th className="text-left font-medium px-5 py-2.5">Details</th>
+                    <th className="text-right font-medium px-5 py-2.5">Time</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-neutral-100">
+                  {stats.recentActivity.map((act) => (
+                    <tr key={act.id} className="hover:bg-neutral-50">
+                      <td className="px-5 py-2.5 font-medium text-[#111315] whitespace-nowrap">
+                        {act.kind}
+                      </td>
+                      <td className="px-5 py-2.5 text-neutral-600">{act.detail}</td>
+                      <td className="px-5 py-2.5 text-right text-xs font-mono tabular-nums text-neutral-500 whitespace-nowrap">
+                        {act.time
+                          ? act.time.toLocaleString(undefined, {
+                              month: 'short',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })
+                          : 'Just now'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </div>

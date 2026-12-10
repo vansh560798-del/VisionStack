@@ -28,6 +28,10 @@ import {
 } from './demoData';
 import type {
   AdminAlertSettings,
+  AdminClickEvent,
+  AdminRevenueEvent,
+  AdminScanEvent,
+  AdminVenueStats,
   DiningTable,
   DirectPayment,
   DirectPaymentMethod,
@@ -1360,7 +1364,10 @@ export async function getSubscription(restaurantId: string): Promise<Subscriptio
       rawMonthly <= 0 ||
       rawMonthly === 19 ||
       rawMonthly === 49 ||
-      rawMonthly === 149
+      rawMonthly === 149 ||
+      rawMonthly === 1499 ||
+      rawMonthly === 3999 ||
+      rawMonthly === 9999
         ? PLAN_CATALOG[plan].price
         : rawMonthly;
     return {
@@ -1378,13 +1385,24 @@ export async function getSubscription(restaurantId: string): Promise<Subscriptio
   }
 }
 
+function toDateKey(date?: Date): string {
+  const d = date ?? new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 // Super Admin Queries
 export async function getAdminPlatformSnapshot(): Promise<{
   restaurants: Restaurant[];
   users: UserProfile[];
   subscriptions: Subscription[];
   activities: PlatformActivity[];
-  statsByRestaurant: Record<string, { views: number; clicks: number; cards: number }>;
+  statsByRestaurant: Record<string, AdminVenueStats>;
+  scanEvents: AdminScanEvent[];
+  clickEvents: AdminClickEvent[];
+  revenueEvents: AdminRevenueEvent[];
 }> {
   try {
     const [restSnap, usersSnap, subsSnap, actSnap] = await Promise.all([
@@ -1421,7 +1439,10 @@ export async function getAdminPlatformSnapshot(): Promise<{
         rawMonthly <= 0 ||
         rawMonthly === 19 ||
         rawMonthly === 49 ||
-        rawMonthly === 149
+        rawMonthly === 149 ||
+        rawMonthly === 1499 ||
+        rawMonthly === 3999 ||
+        rawMonthly === 9999
           ? PLAN_CATALOG[plan].price
           : rawMonthly;
       return {
@@ -1449,19 +1470,132 @@ export async function getAdminPlatformSnapshot(): Promise<{
       };
     });
 
-    const statsByRestaurant: Record<string, { views: number; clicks: number; cards: number }> = {};
+    const statsByRestaurant: Record<string, AdminVenueStats> = {};
+    const scanEvents: AdminScanEvent[] = [];
+    const clickEvents: AdminClickEvent[] = [];
+    const revenueEvents: AdminRevenueEvent[] = [];
+
     await Promise.all(
       restaurants.slice(0, 25).map(async (r) => {
-        const [v, c, n] = await Promise.all([
-          getDocs(query(collection(db, `restaurants/${r.id}/pageViews`), limit(500))),
-          getDocs(query(collection(db, `restaurants/${r.id}/linkClicks`), limit(500))),
-          getDocs(query(collection(db, `restaurants/${r.id}/nfcCards`), limit(100))),
+        const [v, c, n, ordersSnap, paymentsSnap] = await Promise.all([
+          getDocs(
+            query(
+              collection(db, `restaurants/${r.id}/pageViews`),
+              orderBy('createdAt', 'desc'),
+              limit(300)
+            )
+          ).catch(() => null),
+          getDocs(
+            query(
+              collection(db, `restaurants/${r.id}/linkClicks`),
+              orderBy('createdAt', 'desc'),
+              limit(300)
+            )
+          ).catch(() => null),
+          getDocs(query(collection(db, `restaurants/${r.id}/nfcCards`), limit(100))).catch(
+            () => null
+          ),
+          getDocs(
+            query(
+              collection(db, `restaurants/${r.id}/tableOrders`),
+              orderBy('createdAt', 'desc'),
+              limit(200)
+            )
+          ).catch(() => null),
+          getDocs(
+            query(
+              collection(db, `restaurants/${r.id}/directPayments`),
+              orderBy('createdAt', 'desc'),
+              limit(200)
+            )
+          ).catch(() => null),
         ]);
-        statsByRestaurant[r.id] = { views: v.size, clicks: c.size, cards: n.size };
+
+        let nfcScans = 0;
+        let qrScans = 0;
+        let directViews = 0;
+
+        v?.docs.forEach((docSnap) => {
+          const data = docSnap.data();
+          const source = (data.source as TrafficSource) ?? 'direct';
+          if (source === 'nfc') nfcScans += 1;
+          else if (source === 'qr') qrScans += 1;
+          else directViews += 1;
+          scanEvents.push({
+            dateKey: String(data.dateKey ?? toDateKey(toDate(data.createdAt))),
+            source,
+            restaurantId: r.id,
+          });
+        });
+
+        c?.docs.forEach((docSnap) => {
+          const data = docSnap.data();
+          clickEvents.push({
+            dateKey: String(data.dateKey ?? toDateKey(toDate(data.createdAt))),
+            source: (data.source as TrafficSource) ?? 'direct',
+            restaurantId: r.id,
+          });
+        });
+
+        let orderRevenue = 0;
+        let orderCount = 0;
+        ordersSnap?.docs.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (data.status === 'canceled') return;
+          const amount = Number(data.totalAmount ?? 0);
+          if (!Number.isFinite(amount) || amount <= 0) return;
+          orderRevenue += amount;
+          orderCount += 1;
+          revenueEvents.push({
+            dateKey: toDateKey(toDate(data.createdAt)),
+            amount,
+            kind: 'order',
+            restaurantId: r.id,
+          });
+        });
+
+        let directPayRevenue = 0;
+        paymentsSnap?.docs.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (data.status === 'rejected') return;
+          // Avoid double-counting direct payments already linked to a table order
+          if (data.orderId) return;
+          const amount = Number(data.amount ?? 0);
+          if (!Number.isFinite(amount) || amount <= 0) return;
+          directPayRevenue += amount;
+          revenueEvents.push({
+            dateKey: toDateKey(toDate(data.createdAt)),
+            amount,
+            kind: 'direct_payment',
+            restaurantId: r.id,
+          });
+        });
+
+        statsByRestaurant[r.id] = {
+          views: v?.size ?? 0,
+          clicks: c?.size ?? 0,
+          cards: n?.size ?? 0,
+          nfcScans,
+          qrScans,
+          directViews,
+          orderRevenue,
+          directPayRevenue,
+          diningRevenue: orderRevenue + directPayRevenue,
+          orderCount,
+        };
       })
     );
 
-    return { restaurants, users, subscriptions, activities, statsByRestaurant };
+    return {
+      restaurants,
+      users,
+      subscriptions,
+      activities,
+      statsByRestaurant,
+      scanEvents,
+      clickEvents,
+      revenueEvents,
+    };
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'restaurants');
   }

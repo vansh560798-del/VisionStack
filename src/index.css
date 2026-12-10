@@ -16,11 +16,31 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  select {
+    touch-action: manipulation;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+.bottom-safe-bar {
+  bottom: max(0.875rem, env(safe-area-inset-bottom));
 }
 
 /* Custom subtle scrollbars for horizontal category bars */

@@ -443,100 +443,104 @@ export function DigitalMenuTab({
             return (
               <div
                 key={item.id}
-                className={`p-4 flex items-center gap-4 hover:bg-neutral-50/70 transition-colors ${
+                className={`p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-neutral-50/70 transition-colors ${
                   !item.available ? 'opacity-60' : ''
                 }`}
               >
-                <div className="w-14 h-14 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200 shrink-0 flex items-center justify-center text-xs text-neutral-400">
-                  {isValidImageSrc(item.imageUrl) ? (
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span>No photo</span>
-                  )}
+                <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200 shrink-0 flex items-center justify-center text-[11px] text-neutral-400">
+                    {isValidImageSrc(item.imageUrl) ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span>No photo</span>
+                    )}
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`inline-flex items-center justify-center w-3.5 h-3.5 rounded-[3px] border shrink-0 ${
+                          item.dietary === 'non-veg' ? 'border-red-600' : 'border-emerald-700'
+                        }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            item.dietary === 'non-veg' ? 'bg-red-600' : 'bg-emerald-700'
+                          }`}
+                        />
+                      </span>
+                      <p className="font-semibold text-sm text-[#111315] truncate">{item.name}</p>
+                    </div>
+                    <p className="text-xs text-neutral-500 mt-0.5 truncate">
+                      {cat?.name || 'Uncategorized'} ·{' '}
+                      {item.dietary === 'veg'
+                        ? 'Vegetarian'
+                        : item.dietary === 'vegan'
+                        ? 'Vegan'
+                        : 'Non-Veg'}
+                      {item.featured ? ' · Featured' : ''}
+                      {!item.available ? ' · Sold out' : ''}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex items-center justify-center w-3.5 h-3.5 rounded-[3px] border shrink-0 ${
-                        item.dietary === 'non-veg' ? 'border-red-600' : 'border-emerald-700'
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-[62px] sm:pl-0">
+                  <div className="text-sm font-mono font-semibold tabular-nums text-[#111315] shrink-0">
+                    {formatCurrency(item.price, currency)}
+                  </div>
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleItemAvailable(item)}
+                      className={`px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-nowrap ${
+                        item.available
+                          ? 'border-emerald-200 text-[#0F6E52] hover:bg-emerald-50'
+                          : 'border-neutral-200 text-neutral-500 hover:bg-neutral-100'
                       }`}
                     >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          item.dietary === 'non-veg' ? 'bg-red-600' : 'bg-emerald-700'
-                        }`}
-                      />
-                    </span>
-                    <p className="font-semibold text-sm text-[#111315] truncate">{item.name}</p>
+                      {item.available ? 'In stock' : 'Sold out'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveItem(item, -1)}
+                      disabled={idx === 0}
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-[#111315] hover:bg-neutral-100 disabled:opacity-30 hidden sm:inline-flex"
+                      aria-label="Move item up"
+                    >
+                      <ArrowUp className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveItem(item, 1)}
+                      disabled={idx === visibleItems.length - 1}
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-[#111315] hover:bg-neutral-100 disabled:opacity-30 hidden sm:inline-flex"
+                      aria-label="Move item down"
+                    >
+                      <ArrowDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openEditItem(item)}
+                      className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
+                      aria-label={`Edit ${item.name}`}
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteItem(item)}
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50"
+                      aria-label={`Delete ${item.name}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   </div>
-                  <p className="text-xs text-neutral-500 mt-0.5 truncate">
-                    {cat?.name || 'Uncategorized'} ·{' '}
-                    {item.dietary === 'veg'
-                      ? 'Vegetarian'
-                      : item.dietary === 'vegan'
-                      ? 'Vegan'
-                      : 'Non-Veg'}
-                    {item.featured ? ' · Featured' : ''}
-                    {!item.available ? ' · Sold out' : ''}
-                  </p>
-                </div>
-
-                <div className="text-sm font-mono font-semibold tabular-nums text-[#111315] shrink-0">
-                  {formatCurrency(item.price, currency)}
-                </div>
-
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => toggleItemAvailable(item)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium border transition-colors whitespace-nowrap ${
-                      item.available
-                        ? 'border-emerald-200 text-[#0F6E52] hover:bg-emerald-50'
-                        : 'border-neutral-200 text-neutral-500 hover:bg-neutral-100'
-                    }`}
-                  >
-                    {item.available ? 'In stock' : 'Sold out'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => moveItem(item, -1)}
-                    disabled={idx === 0}
-                    className="p-1.5 rounded-lg text-neutral-400 hover:text-[#111315] hover:bg-neutral-100 disabled:opacity-30 hidden sm:inline-flex"
-                    aria-label="Move item up"
-                  >
-                    <ArrowUp className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => moveItem(item, 1)}
-                    disabled={idx === visibleItems.length - 1}
-                    className="p-1.5 rounded-lg text-neutral-400 hover:text-[#111315] hover:bg-neutral-100 disabled:opacity-30 hidden sm:inline-flex"
-                    aria-label="Move item down"
-                  >
-                    <ArrowDown className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openEditItem(item)}
-                    className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
-                    aria-label={`Edit ${item.name}`}
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeleteItem(item)}
-                    className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50"
-                    aria-label={`Delete ${item.name}`}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
                 </div>
               </div>
             );

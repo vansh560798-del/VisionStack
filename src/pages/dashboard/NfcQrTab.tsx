@@ -342,107 +342,195 @@ export function NfcQrTab({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
-                <tr>
-                  <th className="text-left font-medium px-5 py-3">Card / Stand</th>
-                  <th className="text-left font-medium px-5 py-3">Type</th>
-                  <th className="text-left font-medium px-5 py-3">Tracking URL</th>
-                  <th className="text-right font-medium px-5 py-3">Views</th>
-                  <th className="text-right font-medium px-5 py-3">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100">
-                {nfcCards.map((card) => {
-                  const cardUrl = getPublicRestaurantUrl(restaurant.slug, {
-                    source: card.sourceType,
-                    cardCode: card.code,
-                  });
-                  const views = tapsByCard[card.code] || 0;
-                  return (
-                    <tr key={card.id} className="hover:bg-neutral-50/70">
-                      <td className="px-5 py-3.5">
-                        <p className="font-medium text-[#111315]">{card.label}</p>
-                        <p className="text-xs text-neutral-500">
+          <>
+            <div className="md:hidden divide-y divide-neutral-100">
+              {nfcCards.map((card) => {
+                const cardUrl = getPublicRestaurantUrl(restaurant.slug, {
+                  source: card.sourceType,
+                  cardCode: card.code,
+                });
+                const views = tapsByCard[card.code] || 0;
+                return (
+                  <div key={card.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          {card.sourceType === 'nfc' ? (
+                            <Nfc className="w-3.5 h-3.5 text-[#0F6E52] shrink-0" />
+                          ) : (
+                            <QrCode className="w-3.5 h-3.5 text-neutral-600 shrink-0" />
+                          )}
+                          <p className="font-semibold text-sm text-[#111315] truncate">{card.label}</p>
+                        </div>
+                        <p className="text-xs text-neutral-500 mt-0.5 truncate">
                           {card.locationTag || 'Unassigned'} ·{' '}
                           <span className="font-mono">{card.code}</span>
                           {!card.isActive ? ' · Paused' : ''}
                         </p>
-                      </td>
-                      <td className="px-5 py-3.5 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700">
-                          {card.sourceType === 'nfc' ? (
-                            <Nfc className="w-3.5 h-3.5 text-[#0F6E52]" />
-                          ) : (
-                            <QrCode className="w-3.5 h-3.5 text-neutral-600" />
-                          )}
-                          {card.sourceType.toUpperCase()}
-                        </span>
-                      </td>
-                      <td className="px-5 py-3.5 max-w-[260px]">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-xs text-neutral-600 truncate">
-                            /r/{restaurant.slug}?src={card.sourceType}&amp;card={card.code}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => copyText(card.id, cardUrl)}
-                            className="p-1 text-neutral-400 hover:text-[#111315] shrink-0"
-                            title="Copy full URL to write to NFC tag"
-                          >
-                            {copiedId === card.id ? (
-                              <Check className="w-3.5 h-3.5 text-[#0F6E52]" />
+                      </div>
+                      <span className="text-xs font-mono tabular-nums font-semibold text-[#111315] shrink-0">
+                        {views} views
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 bg-neutral-50 border border-neutral-200 rounded-lg px-2.5 py-1.5">
+                      <span className="font-mono text-[11px] text-neutral-600 truncate">
+                        /r/{restaurant.slug}?src={card.sourceType}&amp;card={card.code}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => copyText(card.id, cardUrl)}
+                        className="min-w-[32px] min-h-[32px] flex items-center justify-center text-neutral-500 hover:text-[#111315] shrink-0"
+                        title="Copy full URL to write to NFC tag"
+                        aria-label="Copy tracking URL"
+                      >
+                        {copiedId === card.id ? (
+                          <Check className="w-3.5 h-3.5 text-[#0F6E52]" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-end gap-1.5">
+                      <Link
+                        to={`/r/${encodeURIComponent(restaurant.slug)}?src=${encodeURIComponent(card.sourceType)}&card=${encodeURIComponent(card.code)}`}
+                        className="min-h-[36px] px-2.5 rounded-lg border border-neutral-200 text-xs font-medium text-neutral-700 inline-flex items-center gap-1 hover:bg-neutral-50"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Open</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => void downloadCardQr(card)}
+                        className="min-h-[36px] px-2.5 rounded-lg border border-neutral-200 text-xs font-medium text-neutral-700 inline-flex items-center gap-1 hover:bg-neutral-50"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>QR</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openEditCard(card)}
+                        className="min-w-[36px] min-h-[36px] rounded-lg border border-neutral-200 text-neutral-600 flex items-center justify-center hover:bg-neutral-50"
+                        aria-label="Edit card"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(card)}
+                        className="min-w-[36px] min-h-[36px] rounded-lg border border-neutral-200 text-neutral-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center"
+                        aria-label="Delete card"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
+                  <tr>
+                    <th className="text-left font-medium px-5 py-3">Card / Stand</th>
+                    <th className="text-left font-medium px-5 py-3">Type</th>
+                    <th className="text-left font-medium px-5 py-3">Tracking URL</th>
+                    <th className="text-right font-medium px-5 py-3">Views</th>
+                    <th className="text-right font-medium px-5 py-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-neutral-100">
+                  {nfcCards.map((card) => {
+                    const cardUrl = getPublicRestaurantUrl(restaurant.slug, {
+                      source: card.sourceType,
+                      cardCode: card.code,
+                    });
+                    const views = tapsByCard[card.code] || 0;
+                    return (
+                      <tr key={card.id} className="hover:bg-neutral-50/70">
+                        <td className="px-5 py-3.5">
+                          <p className="font-medium text-[#111315]">{card.label}</p>
+                          <p className="text-xs text-neutral-500">
+                            {card.locationTag || 'Unassigned'} ·{' '}
+                            <span className="font-mono">{card.code}</span>
+                            {!card.isActive ? ' · Paused' : ''}
+                          </p>
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700">
+                            {card.sourceType === 'nfc' ? (
+                              <Nfc className="w-3.5 h-3.5 text-[#0F6E52]" />
                             ) : (
-                              <Copy className="w-3.5 h-3.5" />
+                              <QrCode className="w-3.5 h-3.5 text-neutral-600" />
                             )}
-                          </button>
-                        </div>
-                      </td>
-                      <td className="px-5 py-3.5 text-right font-mono tabular-nums font-medium text-[#111315]">
-                        {views}
-                      </td>
-                      <td className="px-5 py-3.5 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-1">
-                          <Link
-                            to={`/r/${encodeURIComponent(restaurant.slug)}?src=${encodeURIComponent(card.sourceType)}&card=${encodeURIComponent(card.code)}`}
-                            className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
-                            title="Test tracked link"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => void downloadCardQr(card)}
-                            className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
-                            title="Download QR PNG"
-                          >
-                            <Download className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openEditCard(card)}
-                            className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
-                            title="Rename / edit card"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setDeleteTarget(card)}
-                            className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50"
-                            title="Delete card"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                            {card.sourceType.toUpperCase()}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 max-w-[260px]">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-mono text-xs text-neutral-600 truncate">
+                              /r/{restaurant.slug}?src={card.sourceType}&amp;card={card.code}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => copyText(card.id, cardUrl)}
+                              className="p-1 text-neutral-400 hover:text-[#111315] shrink-0"
+                              title="Copy full URL to write to NFC tag"
+                            >
+                              {copiedId === card.id ? (
+                                <Check className="w-3.5 h-3.5 text-[#0F6E52]" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          </div>
+                        </td>
+                        <td className="px-5 py-3.5 text-right font-mono tabular-nums font-medium text-[#111315]">
+                          {views}
+                        </td>
+                        <td className="px-5 py-3.5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1">
+                            <Link
+                              to={`/r/${encodeURIComponent(restaurant.slug)}?src=${encodeURIComponent(card.sourceType)}&card=${encodeURIComponent(card.code)}`}
+                              className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
+                              title="Test tracked link"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => void downloadCardQr(card)}
+                              className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
+                              title="Download QR PNG"
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openEditCard(card)}
+                              className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111315] hover:bg-neutral-100"
+                              title="Rename / edit card"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDeleteTarget(card)}
+                              className="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50"
+                              title="Delete card"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
